@@ -708,6 +708,16 @@ restarts that requirement ({{COMPOSITION}}, Section 8.1.6). This
 document proposes that a case in {{use-cases}} count as settled under
 the same rule.
 
+For the software-release case of {{use-cases}}, results are recorded
+by who obtained them. Reproduced outside the submitter's reader
+(Konrad Gruszka): both inclusion results on the original statement
+and on the signature-byte variant. Confirmed externally: the issuer
+signature verifies under the pinned issuer key and fails when its last
+bit is flipped; the reviewer took that key as supplied, so whether it
+held authority at the time is a separate question. Local result,
+until confirmed externally on both logs: the payload-byte variant.
+Locating the target from a reference alone has not been tested.
+
 The {{STMT-ID-CASES}} set is the first frozen vector set for Open
 Issues 4 and 9: its three statements and two references were read
 independently by Shady Ismail (a Python and a Rust verifier), Tiago
@@ -843,6 +853,7 @@ recorded absence.
 * Every reference entry carries its authors.
 * {{order}}: {{AEE}} -03 verification steps (Receipts on every statement, signed counts and positions, TS-signed time, order from a signed root and tree size).
 * {{use-cases}}: software-release case takes Laurent Lemonnier's wording on the two receipts and pins the input archive by SHA-256.
+* {{vectors}}: software-release results recorded separately as reproduced externally, confirmed externally and local.
 {: spacing="compact"}
 
 # Contributors
