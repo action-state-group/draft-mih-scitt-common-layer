@@ -24,7 +24,7 @@ author:
  - name: Shameer Thaha
    email: shameerthaha@gmail.com
  - name: Ravish Malhotra
-   email: ravishoar@gmail.com
+   email: ravish.oar@gmail.com
 
 normative:
   RFC9052:
@@ -407,9 +407,10 @@ shows the order of the records, not when the action took effect.
 
 TS order need not match issuance order unless the Registration Policy
 says so, and an Issuer can submit only some statements ({{RFC9943}},
-Sections 9.1 and 9.3). In {{OAR}} (Section 8.2) the key
-and time used to check a signature do not come from the signer, and
-order comes from signed checkpoints, not a Receipt's leaf index; for
+Sections 9.1 and 9.3). In {{OAR}} (Section 8.2) "the key and the time
+used to check a signature do not come from the signer", and a position
+used for ordering is "taken from a signed checkpoint, not from a
+Receipt's leaf index"; for
 RFC9162_SHA256 a Receipt's tree size and leaf index are outside its
 signed protected header, so {{VCP}} (Section 8.5) takes neither from a
 Receipt. In {{VERDICT}} a checker needs a key shown to belong to the
@@ -423,8 +424,8 @@ inclusion, consistency and checkpoint identity; a Receipt proves
 inclusion only, and consistency comes only from consistency proofs
 ({{EL}}, Section 8). Signed bounds:
 
-* a checkpoint `{count, head_digest, at}`, log size inside the signed
-  data ({{OAR}}, Section 9.3);
+* a checkpoint `{count, head_digest, at}` (the notation of {{OAR}},
+  Section 9.3), log size inside the signed data;
 * an epoch statement with `first_seq`, `last_seq`, `count` and a Merkle
   root over its record digests, continuity checked at registration
   ({{AEE}}, Sections 6.7.4 and 7);
@@ -442,10 +443,10 @@ anchor by a consistency proof. Sequence numbers in one actor's chain
 detect gaps ({{VCP}}, Section 8.5); {{VCP}} (Section 9, item 2) records as open that its
 AnchorRecord count is not yet covered by the AnchorRecord signature.
 Limits, in the sources' terms: an unrecorded event is detectable only
-through another record implying it ({{VCP}}, Section 8.5); omissions
-only up to the latest checkpoint, and only where log size comes from
-signed data
-({{OAR}}, Section 9.3); completeness against records never presented is
+through another record implying it ({{VCP}}, Section 8.5); a verifier
+"can detect omissions only up to the latest checkpoint, and only where
+it takes the log size from signed data" ({{OAR}}, Section 9.3);
+completeness against records never presented is
 not a property of the presented set ({{NOA}}, Section 5.2);
 completeness holds over a declared population (account, rail, window),
 which the report MUST name ({{CED-CORE}}, Section 12); for decisions
@@ -532,7 +533,7 @@ A later revision gives each case one accepted and one refused example.
   7): {{VCP}} Section 6.3; {{CEG}} Section 4.8.
 {: spacing="compact"}
 
-# Conformance Test Vectors
+# Conformance Test Vectors {#vectors}
 
 Vectors, in no new format, by the pin each source states:
 
@@ -543,9 +544,11 @@ Vectors, in no new format, by the pin each source states:
 * {{CEG}} Appendix B: commit 732c44847cc8d0e3bd2779fd186b504478584623,
   and the SHA-256 of each file at that commit.
 * {{NOA}} Section 12: commit 4764cab (as abbreviated); {{PRIA-REF}}: URL.
+* {{OAR}} Section 10: commit dd1dc0393385048c26b2b47ac543859a1ba6cdd2,
+  folders vectors/ and vectors/compat/ (24 cases).
 * {{STMT-ID}} Section 6 and Appendix A: bytes in the document itself.
-* No commit stated: {{CPB}} Section 15.1.1 (a branch); {{OAR}}
-  Section 10; {{CPR}} Section 9; {{DET-ENC}} and {{VCP}} front matter.
+* No commit stated: {{CPB}} Section 15.1.1 (a branch); {{CPR}}
+  Section 9; {{DET-ENC}} and {{VCP}} front matter.
 {: spacing="compact"}
 
 A vector freezes only after two implementations maintained by
@@ -630,6 +633,7 @@ recorded absence.
 * Started from -00 as submitted.
 * {{order}}: opening paragraph on completeness and order (Bassem Kudsi).
 * {{use-cases}}: publisher register case with accepted, refused and indeterminate examples, and the {{DFR}} reference (Thomas Meister).
+* Ravish Malhotra's address corrected; {{order}} quotes and cites the passages that are {{OAR}}'s wording; {{OAR}} vectors pinned in {{vectors}}.
 {: spacing="compact"}
 
 # Contributors

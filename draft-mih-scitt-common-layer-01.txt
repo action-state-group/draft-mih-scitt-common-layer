@@ -346,24 +346,25 @@ Internet-Draft             SCITT Common Layer              December 2026
 
    TS order need not match issuance order unless the Registration Policy
    says so, and an Issuer can submit only some statements ([RFC9943],
-   Sections 9.1 and 9.3).  In [OAR] (Section 8.2) the key and time used
-   to check a signature do not come from the signer, and order comes
-   from signed checkpoints, not a Receipt's leaf index; for
-   RFC9162_SHA256 a Receipt's tree size and leaf index are outside its
-   signed protected header, so [VCP] (Section 8.5) takes neither from a
-   Receipt.  In [VERDICT] a checker needs a key shown to belong to the
-   party the record names and sets the upper time bound itself, and a
-   time the issuer states is not one (Section 3); every input a step
-   relies on MUST come from outside the issuer's reach, with one stated
-   exception for issuer values a rule names (Section 4.2).
+   Sections 9.1 and 9.3).  In [OAR] (Section 8.2) "the key and the time
+   used to check a signature do not come from the signer", and a
+   position used for ordering is "taken from a signed checkpoint, not
+   from a Receipt's leaf index"; for RFC9162_SHA256 a Receipt's tree
+   size and leaf index are outside its signed protected header, so [VCP]
+   (Section 8.5) takes neither from a Receipt.  In [VERDICT] a checker
+   needs a key shown to belong to the party the record names and sets
+   the upper time bound itself, and a time the issuer states is not one
+   (Section 3); every input a step relies on MUST come from outside the
+   issuer's reach, with one stated exception for issuer values a rule
+   names (Section 4.2).
 
    A conforming store's commitment substrate MUST supply append order,
    inclusion, consistency and checkpoint identity; a Receipt proves
    inclusion only, and consistency comes only from consistency proofs
    ([EL], Section 8).  Signed bounds:
 
-   *  a checkpoint {count, head_digest, at}, log size inside the signed
-      data ([OAR], Section 9.3);
+   *  a checkpoint {count, head_digest, at} (the notation of [OAR],
+      Section 9.3), log size inside the signed data;
    *  an epoch statement with first_seq, last_seq, count and a Merkle
       root over its record digests, continuity checked at registration
       ([AEE], Sections 6.7.4 and 7);
@@ -371,28 +372,6 @@ Internet-Draft             SCITT Common Layer              December 2026
       headHash) ([NOA], Section 5.2);
    *  a chain_head (seq, receipt_id, digest) anchored outside the
       mutable store, to detect tail truncation ([CPR], Section 6).
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Mih, et al.               Expires 26 June 2027                  [Page 7]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
 
    In [BUNDLE] (Section 6) a verifier MUST report graph closure,
    interval coverage and per-record membership independently, and MUST
@@ -403,13 +382,22 @@ Internet-Draft             SCITT Common Layer              December 2026
    item 2) records as open that its AnchorRecord count is not yet
    covered by the AnchorRecord signature.  Limits, in the sources'
    terms: an unrecorded event is detectable only through another record
-   implying it ([VCP], Section 8.5); omissions only up to the latest
-   checkpoint, and only where log size comes from signed data ([OAR],
-   Section 9.3); completeness against records never presented is not a
-   property of the presented set ([NOA], Section 5.2); completeness
-   holds over a declared population (account, rail, window), which the
-   report MUST name ([CED-CORE], Section 12); for decisions the
-   population is decider, channel, window ([CED-DEC], Section 3).
+   implying it ([VCP], Section 8.5); a verifier "can detect omissions
+   only up to the latest checkpoint, and only where it takes the log
+   size from signed data" ([OAR], Section 9.3); completeness against
+   records never presented is not a property of the presented set
+
+
+
+Mih, et al.               Expires 26 June 2027                  [Page 7]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
+   ([NOA], Section 5.2); completeness holds over a declared population
+   (account, rail, window), which the report MUST name ([CED-CORE],
+   Section 12); for decisions the population is decider, channel, window
+   ([CED-DEC], Section 3).
 
 8.  Registration Policy Hooks
 
@@ -441,15 +429,6 @@ Internet-Draft             SCITT Common Layer              December 2026
       Sig_structure unchanged, so one inclusion check passes while the
       exact-envelope and signature checks fail; with no rule named, a
       reference comparison is indeterminate ([PRIA-REF]).
-
-
-
-
-Mih, et al.               Expires 26 June 2027                  [Page 8]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    *  Results of checks on records ([VERDICT], Sections 2.1, 2.2, 7 and
       9; vectors at commit ef6be3d21182f53fc699066b877c6c26d67e3461,
       folder scitt-composition): two versions of one verdict record cite
@@ -463,6 +442,14 @@ Internet-Draft             SCITT Common Layer              December 2026
       header "inputs" reference of version 1, registered as entry
       a09b20d38d229a688871e9069485c430fa9c96e8e674b78749dc00cbebe41a7e,
       carries a 32-byte digest but names no identifier rule, and more
+
+
+
+Mih, et al.               Expires 26 June 2027                  [Page 8]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
       than one rule gives such a value (Section 5; [STMT-ID],
       Section 4.1; [VERDICT], Section 7).  A result of a check on
       records is not a RATS Attestation Result, which a Verifier
@@ -498,14 +485,6 @@ Internet-Draft             SCITT Common Layer              December 2026
       member ([DFR] Section 2).
    *  Web crawler conduct: [COLLECTION] Sections 3 and 6.1.
    *  Post-quantum Issuer: [CEG] Sections 6.1 and 10.2.
-
-
-
-Mih, et al.               Expires 26 June 2027                  [Page 9]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    *  Privacy and erasure; contract variation (no source yet, Open Issue
       7): [VCP] Section 6.3; [CEG] Section 4.8.
 
@@ -519,11 +498,21 @@ Internet-Draft             SCITT Common Layer              December 2026
       and the SHA-256 of each file at that commit.
    *  [CEG] Appendix B: commit 732c44847cc8d0e3bd2779fd186b504478584623,
       and the SHA-256 of each file at that commit.
+
+
+
+Mih, et al.               Expires 26 June 2027                  [Page 9]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
    *  [NOA] Section 12: commit 4764cab (as abbreviated); [PRIA-REF]:
       URL.
+   *  [OAR] Section 10: commit dd1dc0393385048c26b2b47ac543859a1ba6cdd2,
+      folders vectors/ and vectors/compat/ (24 cases).
    *  [STMT-ID] Section 6 and Appendix A: bytes in the document itself.
-   *  No commit stated: [CPB] Section 15.1.1 (a branch); [OAR]
-      Section 10; [CPR] Section 9; [DET-ENC] and [VCP] front matter.
+   *  No commit stated: [CPB] Section 15.1.1 (a branch); [CPR]
+      Section 9; [DET-ENC] and [VCP] front matter.
 
    A vector freezes only after two implementations maintained by
    different parties consume the same published bytes and match every
@@ -552,16 +541,6 @@ Internet-Draft             SCITT Common Layer              December 2026
        (none: [SLIDES-127-ID], slide 24); [EL] (Sections 5 and 14.2)
        defines one for evidence-store records.
    7.  A source for the contract-variation use case.
-
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 10]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    8.  Whether every CBOR digest preimage should be deterministically
        encoded, not per profile ([AEE], Section 5; [DET-ENC]); so too
        for JSON in COSE_Sign1 ([AEE], Section 5.1; [VERDICT],
@@ -575,6 +554,14 @@ Internet-Draft             SCITT Common Layer              December 2026
        Proposed answer, not yet agreed: a reference cites the SHA-256 of
        the Signed Statement as registered: the COSE_Sign1 encoding with
        CBOR tag 18 retained, the unprotected header as the one-byte
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 10]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
        empty map (0xa0), and the protected header, payload and signature
        as the bytes registered, not re-encoded.  [CCF] (Section 2.2,
        data-hash) and [MMR] (Section 4.1, entry-digest) hash the
@@ -608,16 +595,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               Levels", BCP 14, RFC 2119, March 1997,
               <https://www.rfc-editor.org/rfc/rfc2119>.
 
-
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 11]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    [RFC8174]  IETF, "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key
               Words", BCP 14, RFC 8174, May 2017,
               <https://www.rfc-editor.org/rfc/rfc8174>.
@@ -633,6 +610,13 @@ Internet-Draft             SCITT Common Layer              December 2026
    [RFC9943]  "An Architecture for Trustworthy and Transparent Digital
               Supply Chains", RFC 9943, June 2026,
               <https://www.rfc-editor.org/info/rfc9943>.
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 11]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
 15.2.  Informative References
 
@@ -664,16 +648,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               <https://datatracker.ietf.org/doc/html/draft-dogru-
               cedulon-core-06>.
 
-
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 12]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    [CED-DEC]  "Cedulon Decision Profile: Reconciling an Agent's
               Decisions Against Its Effects", Work in Progress,
               Internet-Draft, draft-dogru-cedulon-decision-profile-04,
@@ -689,6 +663,16 @@ Internet-Draft             SCITT Common Layer              December 2026
    [CHARTER]  "Supply Chain Integrity, Transparency, and Trust (scitt)
               charter, revision 01", March 2026,
               <https://datatracker.ietf.org/doc/charter-ietf-scitt/01/>.
+
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 12]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
    [COLLECTION]
               "Attested Conduct for Anonymous Web Data Collection: Use
@@ -723,13 +707,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               <https://datatracker.ietf.org/doc/html/draft-mih-sokolov-
               cose-deterministic-encodings-04>.
 
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 13]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    [DFR]      Meister, T., "Data Fidelity Register, revision v0.2.2", 27
               November 2026, <https://github.com/data-fidelity-
               register/spec/
@@ -745,6 +722,14 @@ Internet-Draft             SCITT Common Layer              December 2026
    [DPS]      "Decision Provenance for SCITT: binding software releases
               and agent actions to the decisions behind them", Work in
               Progress, Internet-Draft, draft-lemonnier-scitt-decision-
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 13]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
               provenance-03, November 2026,
               <https://datatracker.ietf.org/doc/html/draft-lemonnier-
               scitt-decision-provenance-03>.
@@ -777,15 +762,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               2026, <https://datatracker.ietf.org/doc/html/draft-ietf-
               scitt-receipts-mmr-profile-01>.
 
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 14]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    [NOA]      "A SCITT Profile for AI-Agent Action Receipts", Work in
               Progress, Internet-Draft, draft-noa-scitt-ai-agent-
               receipt-01, August 2026,
@@ -797,6 +773,18 @@ Internet-Draft             SCITT Common Layer              December 2026
               Internet-Draft, draft-malhotra-scitt-oar-01, November
               2026, <https://datatracker.ietf.org/doc/html/draft-
               malhotra-scitt-oar-01>.
+
+
+
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 14]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
    [OBJ-BIND] "SCITT Statement Relationship and Protected Object
               Binding", Work in Progress, Internet-Draft, draft-nobuo-
@@ -832,16 +820,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               <https://datatracker.ietf.org/doc/html/draft-laurie-scitt-
               tmif-profile-00>.
 
-
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 15]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    [VCP]      "A SCITT Profile for Verifiable Audit Trails in
               Algorithmic Trading: The VeritasChain Protocol (VCP)",
               Work in Progress, Internet-Draft, draft-kamimura-scitt-
@@ -854,6 +832,15 @@ Internet-Draft             SCITT Common Layer              December 2026
               verdict-record-05, December 2026,
               <https://datatracker.ietf.org/doc/html/draft-wright-
               verdict-record-05>.
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 15]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
 Appendix A.  Topics Left to Other Documents
 
@@ -872,6 +859,9 @@ Changes since -00
       Kudsi).
    *  Section 9: publisher register case with accepted, refused and
       indeterminate examples, and the [DFR] reference (Thomas Meister).
+   *  Ravish Malhotra's address corrected; Section 7 quotes and cites
+      the passages that are [OAR]'s wording; [OAR] vectors pinned in
+      Section 10.
 
 Contributors
 
@@ -890,14 +880,6 @@ Acknowledgments
 
 Authors' Addresses
 
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 16]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    Steven Mih
    Action State Group
    Email: spec@actionstate.ai
@@ -908,12 +890,30 @@ Internet-Draft             SCITT Common Layer              December 2026
    Email: laurent@isoluce.net
 
 
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 16]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
    Shameer Thaha
    Email: shameerthaha@gmail.com
 
 
    Ravish Malhotra
-   Email: ravishoar@gmail.com
+   Email: ravish.oar@gmail.com
+
+
+
+
+
+
+
+
+
+
 
 
 
