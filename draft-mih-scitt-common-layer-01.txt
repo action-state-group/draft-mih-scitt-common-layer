@@ -84,16 +84,16 @@ Table of Contents
    10. Conformance Test Vectors  . . . . . . . . . . . . . . . . . .  11
    11. Open Issues . . . . . . . . . . . . . . . . . . . . . . . . .  12
    12. Security Considerations . . . . . . . . . . . . . . . . . . .  13
-   13. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  13
-   14. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  13
+   13. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  14
+   14. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  14
    15. References  . . . . . . . . . . . . . . . . . . . . . . . . .  14
      15.1.  Normative References . . . . . . . . . . . . . . . . . .  14
      15.2.  Informative References . . . . . . . . . . . . . . . . .  14
-   Appendix A.  Topics Left to Other Documents . . . . . . . . . . .  18
+   Appendix A.  Topics Left to Other Documents . . . . . . . . . . .  19
    Changes since -00 . . . . . . . . . . . . . . . . . . . . . . . .  19
    Contributors  . . . . . . . . . . . . . . . . . . . . . . . . . .  19
    Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  19
-   Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  19
+   Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  20
 
 1.  Introduction
 
@@ -712,6 +712,28 @@ Internet-Draft             SCITT Common Layer              December 2026
    (Section 5); unprotected-header references are unsigned (Section 6);
    unsigned counts or heads bound nothing (Section 7).
 
+   The as-registered (0xa0) digest of Open Issue 9, the ToBeSigned
+   digest and a cti are not interchangeable for deduplication or for
+   matching a reference.  With ES256, a valid signature (r, s) has a
+   second valid form (r, n - s), and an Issuer can sign the same content
+   again with a new random value; each leaves the ToBeSigned digest
+   unchanged and changes the as-registered digest ([CL-INTEROP],
+   vectors/open_issue_8_9_vectors.json, es256_tradeoff, accepted by
+   default by two verifiers).  A cti is assigned by the Issuer, not
+   computed from the statement's bytes, and two statements with
+   different signed content can carry the same one (Section 9,
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 13]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
+   supersession named by cti).  Two statements equal under one of these
+   rules can differ under another, so a check made under one rule says
+   nothing about the others.
+
 13.  Privacy Considerations
 
    A protected-header reference is visible to the TS and any reader even
@@ -721,14 +743,6 @@ Internet-Draft             SCITT Common Layer              December 2026
 14.  IANA Considerations
 
    No IANA actions; the cited sources request their own registrations.
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 13]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
 
 15.  References
 
@@ -762,6 +776,16 @@ Internet-Draft             SCITT Common Layer              December 2026
               <https://datatracker.ietf.org/doc/html/draft-mih-scitt-
               agent-action-capsule-06>.
 
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 14]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
    [AEE]      "Agent Execution Evidence: A SCITT Profile for Verifiable
               Records of AI Agent Runs", Work in Progress, Internet-
               Draft, draft-thaha-scitt-agent-execution-evidence-03,
@@ -777,14 +801,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               Internet-Draft, draft-ietf-scitt-receipts-ccf-profile-06,
               October 2026, <https://datatracker.ietf.org/doc/html/
               draft-ietf-scitt-receipts-ccf-profile-06>.
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 14]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
 
    [CED-CORE] "Spend Receipts and Payment Rail Reconciliation for AI
               Agents", Work in Progress, Internet-Draft, draft-dogru-
@@ -818,6 +834,14 @@ Internet-Draft             SCITT Common Layer              December 2026
    [COLLECTION]
               "Attested Conduct for Anonymous Web Data Collection: Use
               Cases, Requirements, and a Tiered Model", Work in
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 15]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
               Progress, Internet-Draft, draft-mckenna-webbotauth-
               collection-attestation-03, November 2026,
               <https://datatracker.ietf.org/doc/html/draft-mckenna-
@@ -829,18 +853,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               accountability-composition-02, November 2026,
               <https://datatracker.ietf.org/doc/html/draft-mih-sato-
               agent-accountability-composition-02>.
-
-
-
-
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 15]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
 
    [CPB]      "Canonicalization Declaration for SCITT Signed
               Statements", Work in Progress, Internet-Draft, draft-mih-
@@ -879,6 +891,13 @@ Internet-Draft             SCITT Common Layer              December 2026
               <https://datatracker.ietf.org/doc/html/draft-lemonnier-
               scitt-decision-provenance-03>.
 
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 16]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
    [EL]       "Evidence Layer", Work in Progress, Internet-Draft, draft-
               mih-agent-evidence-layer-01, November 2026,
               <https://datatracker.ietf.org/doc/html/draft-mih-agent-
@@ -889,14 +908,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               evidence-request-03, November 2026,
               <https://datatracker.ietf.org/doc/html/draft-mih-agent-
               evidence-request-03>.
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 16]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
 
    [FIGURE]   "Figure Statements: A SCITT Profile for Published Figures
               Given to AI Agents", Work in Progress, Internet-Draft,
@@ -933,17 +944,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               <https://datatracker.ietf.org/doc/html/draft-nobuo-scitt-
               protected-object-binding-00>.
 
-   [PRIA-REF] "agent-evidence-matrix, records/pria-reference", 26
-              November 2026, <https://github.com/Laurent-Lemonnier/
-              agent-evidence-
-              matrix/tree/45fe4b1e2deb03d65770d3b085358c468acb7d4c/
-              records/pria-reference>.
-
-   [RFC9334]  "Remote ATtestation procedureS (RATS) Architecture",
-              RFC 9334, January 2023,
-              <https://www.rfc-editor.org/info/rfc9334>.
-
-
 
 
 
@@ -953,6 +953,16 @@ Mih, et al.               Expires 26 June 2027                 [Page 17]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
+
+   [PRIA-REF] "agent-evidence-matrix, records/pria-reference", 26
+              November 2026, <https://github.com/Laurent-Lemonnier/
+              agent-evidence-
+              matrix/tree/45fe4b1e2deb03d65770d3b085358c468acb7d4c/
+              records/pria-reference>.
+
+   [RFC9334]  "Remote ATtestation procedureS (RATS) Architecture",
+              RFC 9334, January 2023,
+              <https://www.rfc-editor.org/info/rfc9334>.
 
    [SLIDES-127-ID]
               "IETF 127 SCITT Working Group SF (slide N = PDF page N)",
@@ -992,6 +1002,14 @@ Internet-Draft             SCITT Common Layer              December 2026
               <https://datatracker.ietf.org/doc/html/draft-wright-
               verdict-record-05>.
 
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 18]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
 Appendix A.  Topics Left to Other Documents
 
    Record semantics outside this layer, left to other documents:
@@ -1001,14 +1019,6 @@ Appendix A.  Topics Left to Other Documents
    agent identity binding, decision and outcome receipts, composition
    slots, material-action records, signed refusals, and recorded
    absence.
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 18]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
 
 Changes since -00
 
@@ -1031,6 +1041,8 @@ Changes since -00
       re-encoded" covers the outer framing (byte-span splice of the
       unprotected header map to 0xa0); Shady Ismail's 64 outer-framing
       variants added to Section 10.
+   *  Security Considerations: the 0xa0 digest, the ToBeSigned digest
+      and cti are not interchangeable (ES256 malleability, re-signing).
 
 Contributors
 
@@ -1047,6 +1059,13 @@ Acknowledgments
    Bassem Kudsi for the paragraph that opens Section 7 and for reporting
    that tree sizes and leaf indices in RFC 9942 proofs are not signed.
 
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 19]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
 Authors' Addresses
 
    Steven Mih
@@ -1059,31 +1078,12 @@ Authors' Addresses
    Email: laurent@isoluce.net
 
 
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 19]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    Shameer Thaha
    Email: shameerthaha@gmail.com
 
 
    Ravish Malhotra
    Email: ravish.oar@gmail.com
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

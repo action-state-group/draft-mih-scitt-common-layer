@@ -684,6 +684,19 @@ trust or registration, and unpinned bytes admit many encodings
 ({{identification}}); unprotected-header references are unsigned
 ({{references}}); unsigned counts or heads bound nothing ({{order}}).
 
+The as-registered (0xa0) digest of Open Issue 9, the ToBeSigned digest
+and a cti are not interchangeable for deduplication or for matching a
+reference. With ES256, a valid signature (r, s) has a second valid form
+(r, n - s), and an Issuer can sign the same content again with a new
+random value; each leaves the ToBeSigned digest unchanged and changes
+the as-registered digest ({{CL-INTEROP}}, vectors/open_issue_8_9_vectors.json,
+es256_tradeoff, accepted by default by two verifiers). A cti is
+assigned by the Issuer, not computed from the statement's bytes, and
+two statements with different signed content can carry the same one
+({{use-cases}}, supersession named by cti). Two statements equal under
+one of these rules can differ under another, so a check made under one
+rule says nothing about the others.
+
 # Privacy Considerations
 
 A protected-header reference is visible to the TS and any reader even
@@ -716,6 +729,7 @@ recorded absence.
 * Table of contents added (the document is now over 15 pages).
 * {{use-cases}}: supersession-by-cti case with accepted and refused examples ({{CL-INTEROP}} triad; Tiago Pinto, Shady Ismail), with the corrected-figure case ({{FIGURE}}) as its real-world counterpart.
 * {{open-issues}} 8 and 9: the as-registered proposal states that "not re-encoded" covers the outer framing (byte-span splice of the unprotected header map to 0xa0); Shady Ismail's 64 outer-framing variants added to {{vectors}}.
+* Security Considerations: the 0xa0 digest, the ToBeSigned digest and cti are not interchangeable (ES256 malleability, re-signing).
 {: spacing="compact"}
 
 # Contributors
