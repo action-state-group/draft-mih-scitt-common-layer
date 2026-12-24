@@ -161,6 +161,12 @@ informative:
     title: "Figure Statements: A SCITT Profile for Published Figures Given to AI Agents"
     seriesinfo: {Internet-Draft: draft-yetis-scitt-figure-receipts-00}
     date: 2026-11
+  DFR:
+    title: "Data Fidelity Register, revision v0.2.2"
+    author:
+      - name: Thomas Meister
+    target: https://github.com/data-fidelity-register/spec/blob/7d34c186c5524e6bb17f7f63ee5c336198377ed7/dfr-v0.2.2-revision.md
+    date: 2026-11-27
   COLLECTION:
     title: "Attested Conduct for Anonymous Web Data Collection: Use Cases, Requirements, and a Tiered Model"
     seriesinfo: {Internet-Draft: draft-mckenna-webbotauth-collection-attestation-03}
@@ -492,6 +498,34 @@ A later revision gives each case one accepted and one refused example.
   is not a RATS Attestation Result, which a Verifier produces about an
   Attester ({{RFC9334}}, Sections 4.2 and 8.4).
 * Reliance on a published fact, late correction: {{FIGURE}} Section 7.
+* Publisher register, release succession and entry correction:
+  {{DFR}} v0.2.2 revision Sections 2 and 4; vectors at commit
+  7d34c186c5524e6bb17f7f63ee5c336198377ed7, file
+  conformance/correction-vectors.json. A release
+  commits to its entries by an RFC 6962 root over entry seals,
+  each seal a record digest: SHA-256 over the canonical encoding
+  of six fields in fixed key order, raw UTF-8, literal null. Leaves
+  are the seals as lowercase hex, sorted byte-wise, duplicates
+  retained. A successor names its predecessor by that root (chain
+  link). Accepted: release OpenClassrooms-2026-09-27-A747A5 commits
+  to 89d2e6a6281915095123c18cb7163a2f14a70d0b3333ae864c070ad009639a11,
+  its predecessor link equals the root of 74FFA2,
+  63003a1b3de25b66427d64cd856c60aa05a1c74c810816f21efa6f2b9019e59a,
+  and entry seal
+  5f0bd6f9ed72e2952a4ac53b82f07e0dc4f1010993ed02caf1b5648aeaa7281c
+  is a member. Refused: seal
+  5c7b8e838d60e7f7fc193477a887631d24de37a10ab543d3434fff08c1435542,
+  the same entry before a one-character correction of its cited
+  source URL (openclassrooms to open-classrooms, across 91 entries,
+  no value changed), is not a member of A747A5; both entries parse,
+  the bytes differ, and the prior release remains served and
+  anchored under /releases/. Indeterminate: a 32-byte reference to
+  an entry that names no derivation rule, since the seal rule and a
+  SHA-256 over the entry's served row in ledger.json give different
+  values for one entry. Change class: a successor whose root equals
+  its predecessor's is a presentation change, otherwise facts; from
+  release.json alone the two are indistinguishable without that
+  member ({{DFR}} Section 2).
 * Web crawler conduct: {{COLLECTION}} Sections 3 and 6.1.
 * Post-quantum Issuer: {{CEG}} Sections 6.1 and 10.2.
 * Privacy and erasure; contract variation (no source yet, Open Issue
@@ -595,6 +629,7 @@ recorded absence.
 
 * Started from -00 as submitted.
 * {{order}}: opening paragraph on completeness and order (Bassem Kudsi).
+* {{use-cases}}: publisher register case with accepted, refused and indeterminate examples, and the {{DFR}} reference (Thomas Meister).
 {: spacing="compact"}
 
 # Contributors
