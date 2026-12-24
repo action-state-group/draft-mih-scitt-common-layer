@@ -1040,6 +1040,7 @@ recorded absence.</t>
   <t><xref target="open-issues"/> 8 and 9: the as-registered proposal states that "not re-encoded" covers the outer framing (byte-span splice of the unprotected header map to 0xa0); Shady Ismail's 64 outer-framing variants added to <xref target="vectors"/>.</t>
   <t>Security Considerations: the 0xa0 digest, the ToBeSigned digest and cti are not interchangeable (ES256 malleability, re-signing).</t>
   <t>Contributors: Tiago Pinto.</t>
+  <t>Contributors: Thomas Meister. Acknowledgments: Konrad Gruszka, Shady Ismail, Ziya Yetiş.</t>
 </list></t>
 
 </section>
@@ -1053,6 +1054,7 @@ recorded absence.</t>
   <t>Sankalp Gilda</t>
   <t>Justin Dobson</t>
   <t>Tiago Pinto</t>
+  <t>Thomas Meister</t>
 </list></t>
 
 </section>
@@ -1060,7 +1062,11 @@ recorded absence.</t>
 
 <t>The authors thank Dick Brooks, Henk Birkholz and Amaury Chamayou, and
 Bassem Kudsi for the paragraph that opens <xref target="order"/> and for reporting
-that tree sizes and leaf indices in RFC 9942 proofs are not signed.</t>
+that tree sizes and leaf indices in RFC 9942 proofs are not signed.
+They also thank Konrad Gruszka for the <xref target="STMT-ID-CASES"/> package, Shady
+Ismail for the outer-framing variants, the ES256 vectors and his
+Python and Rust readings, and Ziya Yetiş for his reading of the
+<xref target="STMT-ID-CASES"/> package and the corrected-figure case.</t>
 
 </section>
 
@@ -1381,12 +1387,14 @@ aV0VvKYg722mhLx1yv7CaPgyFn3GOSFs6uM0AqEwjsn6f2XO2D9P9uRMnMjp
 ppRRZT+xQxmMgFf3Nk/dkQDXvoDLhZW4e0RAA/TOBaSdyIGgIuZTdwG9ztqO
 nDdw2G3Wb1PlSZ2qyyPq/Uy3peEQwn4WqZsA1afCfU1YmxLfBRcczpCFueVP
 InOw+h1fzzp6h1T9Ry6Y9mJ2PTHXL4CtI7R42lk/yOXLbpUprd2WyxfgOi8S
-J7EdIPfDL13K/SL+PCQwCVQXYO/ivCAs37Yy5R6jGP/L4w1S1Xml6rerbewz
-L+m9c8A/cE7+UuX3iwb+nsOQK3FTPpRF+citLvM4x/8s602qAAv8LP4XaA7g
-8i9lvcjxJ3L1IIu1+CUvUgl//3GD1VFgKGNM4/zcef/ri7TObYMojrnuJZc8
-AmrXSOKzehDnOSCm1xXeAu2JXxV88jqvHhZl8RvXfSzlBsOhQL18LjdsKFyN
-bN3HVpdzNxuQ6trRfrq3sb4Vi4FB7jNjGnfUnc4duX4RIpbfzmZRqPssWAFg
-+zXw/j8A1KD4rZIAAA==
+J7EdIPfDL13K/SL+PCQwCVQXYO/ivCAs37Yy5R6jGP/L4w1S1Xml6p4vO2cd
+qxpN7yVtbLqHoLcl/J303rcqeeyUL+nUc8BWcAb/UuX3iwb+ngO5K3FTPpRF
++chtNPM4x/8s602qAGf8LP4XaCXYwV/KepHjT+TqQRZr8UtepBL+/uMGK6/A
+CMeYIvq5827Zn7ffzPsi8Vsc2U8/uR/UG5JkdfUgznOAZ68rvHLaE78q+OR1
+Xj0syuI3LjJZyg3GXmE58rncsFVy1b/1VVvDwa1z4AjVjqrVjZT1FVyMQnJT
+G9MlpO60Ccn1Wxex1nc2i0Ld1MFKGxvLAa7nmav4eTVdKbC07epd4NuDxHo5
+khNPZ43N7/efJT4KLNe2LhqIxjz7dimJvnCnDZgjfjQHoifnSh665i+SaC3g
+XtU28P4/i+xbFx2UAAA=
 
 -->
 

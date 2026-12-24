@@ -731,6 +731,7 @@ recorded absence.
 * {{open-issues}} 8 and 9: the as-registered proposal states that "not re-encoded" covers the outer framing (byte-span splice of the unprotected header map to 0xa0); Shady Ismail's 64 outer-framing variants added to {{vectors}}.
 * Security Considerations: the 0xa0 digest, the ToBeSigned digest and cti are not interchangeable (ES256 malleability, re-signing).
 * Contributors: Tiago Pinto.
+* Contributors: Thomas Meister. Acknowledgments: Konrad Gruszka, Shady Ismail, Ziya Yetiş.
 {: spacing="compact"}
 
 # Contributors
@@ -743,6 +744,7 @@ recorded absence.
 * Sankalp Gilda
 * Justin Dobson
 * Tiago Pinto
+* Thomas Meister
 {: spacing="compact"}
 
 # Acknowledgments
@@ -751,3 +753,7 @@ recorded absence.
 The authors thank Dick Brooks, Henk Birkholz and Amaury Chamayou, and
 Bassem Kudsi for the paragraph that opens {{order}} and for reporting
 that tree sizes and leaf indices in RFC 9942 proofs are not signed.
+They also thank Konrad Gruszka for the {{STMT-ID-CASES}} package, Shady
+Ismail for the outer-framing variants, the ES256 vectors and his
+Python and Rust readings, and Ziya Yetiş for his reading of the
+{{STMT-ID-CASES}} package and the corrected-figure case.
