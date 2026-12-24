@@ -511,6 +511,10 @@ Internet-Draft             SCITT Common Layer              December 2026
    *  [OAR] Section 10: commit dd1dc0393385048c26b2b47ac543859a1ba6cdd2,
       folders vectors/ and vectors/compat/ (24 cases).
    *  [STMT-ID] Section 6 and Appendix A: bytes in the document itself.
+   *  [STMT-ID-CASES] cases for Open Issues 4 and 9: commit
+      d6772f582730a5184d99d34c8dc6fe79bdd03a99, and the SHA-256 of each
+      file at that commit (Figure 1).  The three base statements differ
+      from their counterparts in [STMT-ID] Appendix A.1.
    *  No commit stated: [CPB] Section 15.1.1 (a branch); [CPR]
       Section 9; [DET-ENC] and [VCP] front matter.
 
@@ -520,6 +524,43 @@ Internet-Draft             SCITT Common Layer              December 2026
    canonicalization rule or mapping restarts that requirement
    ([COMPOSITION], Section 8.1.6).  This document proposes that a case
    in Section 9 count as settled under the same rule.
+
+   The [STMT-ID-CASES] set is the first frozen vector set for Open
+   Issues 4 and 9: its three statements and two references were read
+   independently by Shady Ismail (a Python and a Rust verifier), Tiago
+   Pinto and Ziya Yetiş.
+
+   01-original.cose.hex
+     286279745eb165bee50fed832cd30823c26b7df5f62c108feee67b3e1646a8b6
+   02-audit.cose.hex
+     5873225c85a55b9d6418d0c9593f86cf1d9c6aab3d00ee1e09f82a420959456b
+   03-correction.cose.hex
+     1870a4cccb01b4564be72a36cbe6d58fb35eda422cf7b0fbaed692a51ccf1fe3
+   README.md
+     cabb8056e4559b3d517a22e3c513db0ef27969e8b762cd9f3ae4c5fbd4000432
+   auditor.pub.pem
+     bdb80e7be4be483e30abeec22e862c5e8f7ed1feea136f13a01f75dceb526257
+   build.py
+     3c18f2164b6b8f4b70df79db71f276bd46937f9f44aa75154fd0b4266b8fca2a
+   issuer.pub.pem
+     c8e5408779b6af142375ca46372f3611a7e107452d8db65e1d170dff47bbbf07
+   references.json
+     79e3680334e682b5691919e26e85af64bc624a3ec0c8350a4d058ddd5414514b
+   verify.py
+     f0c7b06cd2eec46450f3c06a2e852e513f0e0fd7d0deb4babe6ad18ca1d247ba
+
+        Figure 1: SHA-256 of each file of STMT-ID-CASES at d6772f58
+
+
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 10]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
 11.  Open Issues
 
@@ -554,14 +595,6 @@ Internet-Draft             SCITT Common Layer              December 2026
        Proposed answer, not yet agreed: a reference cites the SHA-256 of
        the Signed Statement as registered: the COSE_Sign1 encoding with
        CBOR tag 18 retained, the unprotected header as the one-byte
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 10]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
        empty map (0xa0), and the protected header, payload and signature
        as the bytes registered, not re-encoded.  [CCF] (Section 2.2,
        data-hash) and [MMR] (Section 4.1, entry-digest) hash the
@@ -576,6 +609,14 @@ Internet-Draft             SCITT Common Layer              December 2026
    trust or registration, and unpinned bytes admit many encodings
    (Section 5); unprotected-header references are unsigned (Section 6);
    unsigned counts or heads bound nothing (Section 7).
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 11]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
 13.  Privacy Considerations
 
@@ -611,13 +652,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               Supply Chains", RFC 9943, June 2026,
               <https://www.rfc-editor.org/info/rfc9943>.
 
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 11]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
 15.2.  Informative References
 
    [AAC]      "An Agent Action Capsule Profile for SCITT", Work in
@@ -631,6 +665,14 @@ Internet-Draft             SCITT Common Layer              December 2026
               Draft, draft-thaha-scitt-agent-execution-evidence-03,
               December 2026, <https://datatracker.ietf.org/doc/html/
               draft-thaha-scitt-agent-execution-evidence-03>.
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 12]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
    [BUNDLE]   "AAC Evidence Bundle", Work in Progress, Internet-Draft,
               draft-mih-zhang-agent-disclosure-bundle-03, November 2026,
@@ -664,16 +706,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               charter, revision 01", March 2026,
               <https://datatracker.ietf.org/doc/charter-ietf-scitt/01/>.
 
-
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 12]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    [COLLECTION]
               "Attested Conduct for Anonymous Web Data Collection: Use
               Cases, Requirements, and a Tiered Model", Work in
@@ -688,6 +720,15 @@ Internet-Draft             SCITT Common Layer              December 2026
               accountability-composition-02, November 2026,
               <https://datatracker.ietf.org/doc/html/draft-mih-sato-
               agent-accountability-composition-02>.
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 13]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
    [CPB]      "Canonicalization Declaration for SCITT Signed
               Statements", Work in Progress, Internet-Draft, draft-mih-
@@ -722,14 +763,6 @@ Internet-Draft             SCITT Common Layer              December 2026
    [DPS]      "Decision Provenance for SCITT: binding software releases
               and agent actions to the decisions behind them", Work in
               Progress, Internet-Draft, draft-lemonnier-scitt-decision-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 13]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
               provenance-03, November 2026,
               <https://datatracker.ietf.org/doc/html/draft-lemonnier-
               scitt-decision-provenance-03>.
@@ -744,6 +777,14 @@ Internet-Draft             SCITT Common Layer              December 2026
               evidence-request-03, November 2026,
               <https://datatracker.ietf.org/doc/html/draft-mih-agent-
               evidence-request-03>.
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 14]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
    [FIGURE]   "Figure Statements: A SCITT Profile for Published Figures
               Given to AI Agents", Work in Progress, Internet-Draft,
@@ -774,18 +815,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               2026, <https://datatracker.ietf.org/doc/html/draft-
               malhotra-scitt-oar-01>.
 
-
-
-
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 14]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    [OBJ-BIND] "SCITT Statement Relationship and Protected Object
               Binding", Work in Progress, Internet-Draft, draft-nobuo-
               scitt-protected-object-binding-00, July 2026,
@@ -802,6 +831,17 @@ Internet-Draft             SCITT Common Layer              December 2026
               RFC 9334, January 2023,
               <https://www.rfc-editor.org/info/rfc9334>.
 
+
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 15]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
    [SLIDES-127-ID]
               "IETF 127 SCITT Working Group SF (slide N = PDF page N)",
               November 2026,
@@ -813,6 +853,13 @@ Internet-Draft             SCITT Common Layer              December 2026
               gruszka-scitt-statement-identification-05, November 2026,
               <https://datatracker.ietf.org/doc/html/draft-gruszka-
               scitt-statement-identification-05>.
+
+   [STMT-ID-CASES]
+              Gruszka, K., "Statement identification test package for
+              Open Issues 4 and 9, folder
+              docs/scitt/statement_identification/package", 4 December
+              2026, <https://github.com/b7n0de/proofbundle/tree/
+              d6772f582730a5184d99d34c8dc6fe79bdd03a99>.
 
    [TMIF]     "A SCITT Profile for Falsifiable System Transparency and
               Software Provenance", Work in Progress, Internet-Draft,
@@ -833,15 +880,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               <https://datatracker.ietf.org/doc/html/draft-wright-
               verdict-record-05>.
 
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 15]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
 Appendix A.  Topics Left to Other Documents
 
    Record semantics outside this layer, left to other documents:
@@ -851,6 +889,14 @@ Appendix A.  Topics Left to Other Documents
    agent identity binding, decision and outcome receipts, composition
    slots, material-action records, signed refusals, and recorded
    absence.
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 16]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
 Changes since -00
 
@@ -862,6 +908,9 @@ Changes since -00
    *  Ravish Malhotra's address corrected; Section 7 quotes and cites
       the passages that are [OAR]'s wording; [OAR] vectors pinned in
       Section 10.
+   *  Section 10: [STMT-ID-CASES] at d6772f58 is the first frozen vector
+      set for Open Issues 4 and 9 (Konrad Gruszka; read by Shady Ismail,
+      Tiago Pinto and Ziya Yetiş).
 
 Contributors
 
@@ -890,61 +939,12 @@ Authors' Addresses
    Email: laurent@isoluce.net
 
 
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 16]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    Shameer Thaha
    Email: shameerthaha@gmail.com
 
 
    Ravish Malhotra
    Email: ravish.oar@gmail.com
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

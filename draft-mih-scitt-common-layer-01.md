@@ -73,6 +73,12 @@ informative:
     title: "Requirements and Test Cases for Identifying SCITT Signed Statements"
     seriesinfo: {Internet-Draft: draft-gruszka-scitt-statement-identification-05}
     date: 2026-11
+  STMT-ID-CASES:
+    title: "Statement identification test package for Open Issues 4 and 9, folder docs/scitt/statement_identification/package"
+    author:
+      - name: Konrad Gruszka
+    target: https://github.com/b7n0de/proofbundle/tree/d6772f582730a5184d99d34c8dc6fe79bdd03a99
+    date: 2026-12-04
   OBJ-BIND:
     title: "SCITT Statement Relationship and Protected Object Binding"
     seriesinfo: {Internet-Draft: draft-nobuo-scitt-protected-object-binding-00}
@@ -547,6 +553,10 @@ Vectors, in no new format, by the pin each source states:
 * {{OAR}} Section 10: commit dd1dc0393385048c26b2b47ac543859a1ba6cdd2,
   folders vectors/ and vectors/compat/ (24 cases).
 * {{STMT-ID}} Section 6 and Appendix A: bytes in the document itself.
+* {{STMT-ID-CASES}} cases for Open Issues 4 and 9: commit
+  d6772f582730a5184d99d34c8dc6fe79bdd03a99, and the SHA-256 of each
+  file at that commit ({{fig-stmt-id-cases}}). The three base
+  statements differ from their counterparts in {{STMT-ID}} Appendix A.1.
 * No commit stated: {{CPB}} Section 15.1.1 (a branch); {{CPR}}
   Section 9; {{DET-ENC}} and {{VCP}} front matter.
 {: spacing="compact"}
@@ -558,6 +568,33 @@ expectation, canonicalization rule or mapping
 restarts that requirement ({{COMPOSITION}}, Section 8.1.6). This
 document proposes that a case in {{use-cases}} count as settled under
 the same rule.
+
+The {{STMT-ID-CASES}} set is the first frozen vector set for Open
+Issues 4 and 9: its three statements and two references were read
+independently by Shady Ismail (a Python and a Rust verifier), Tiago
+Pinto and Ziya Yetiş.
+
+~~~
+01-original.cose.hex
+  286279745eb165bee50fed832cd30823c26b7df5f62c108feee67b3e1646a8b6
+02-audit.cose.hex
+  5873225c85a55b9d6418d0c9593f86cf1d9c6aab3d00ee1e09f82a420959456b
+03-correction.cose.hex
+  1870a4cccb01b4564be72a36cbe6d58fb35eda422cf7b0fbaed692a51ccf1fe3
+README.md
+  cabb8056e4559b3d517a22e3c513db0ef27969e8b762cd9f3ae4c5fbd4000432
+auditor.pub.pem
+  bdb80e7be4be483e30abeec22e862c5e8f7ed1feea136f13a01f75dceb526257
+build.py
+  3c18f2164b6b8f4b70df79db71f276bd46937f9f44aa75154fd0b4266b8fca2a
+issuer.pub.pem
+  c8e5408779b6af142375ca46372f3611a7e107452d8db65e1d170dff47bbbf07
+references.json
+  79e3680334e682b5691919e26e85af64bc624a3ec0c8350a4d058ddd5414514b
+verify.py
+  f0c7b06cd2eec46450f3c06a2e852e513f0e0fd7d0deb4babe6ad18ca1d247ba
+~~~
+{: #fig-stmt-id-cases title="SHA-256 of each file of STMT-ID-CASES at d6772f58"}
 
 # Open Issues {#open-issues}
 
@@ -634,6 +671,7 @@ recorded absence.
 * {{order}}: opening paragraph on completeness and order (Bassem Kudsi).
 * {{use-cases}}: publisher register case with accepted, refused and indeterminate examples, and the {{DFR}} reference (Thomas Meister).
 * Ravish Malhotra's address corrected; {{order}} quotes and cites the passages that are {{OAR}}'s wording; {{OAR}} vectors pinned in {{vectors}}.
+* {{vectors}}: {{STMT-ID-CASES}} at d6772f58 is the first frozen vector set for Open Issues 4 and 9 (Konrad Gruszka; read by Shady Ismail, Tiago Pinto and Ziya Yetiş).
 {: spacing="compact"}
 
 # Contributors
