@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: SCITT working group list
+    url: https://mailarchive.ietf.org/arch/browse/scitt/
+    about: Working group decisions are made on scitt@ietf.org.

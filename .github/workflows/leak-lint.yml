@@ -1,0 +1,92 @@
+# SPDX-License-Identifier: Apache-2.0
+# Neutrality check: fails if internal workflow text reaches this public repository, meaning
+# bracketed task ids and the term classes in the LEAK_LINT_TERMS secret. .github/leak_lint.py is
+# a byte-identical copy of the scanner in scitt-payload-binding at commit
+# 44b7ae0c0fa92e09023a93f350be7a1acec7633a (with its tests and allowlist). The term list
+# is not in this repository; it comes from the LEAK_LINT_TERMS repository secret at run time.
+#
+# Differs from the source copy in one way: when the secret is not available (not set on this
+# repository, or a pull request from a fork or Dependabot) the scan is SKIPPED with a warning
+# that names why, and the job passes. A skipped run is not a clean result, and its log says so.
+# Once the secret is set, a pull request from a branch of this repository is scanned for real.
+#
+# Trust model, unchanged from the source: the scanner and allowlist come from the BASE commit;
+# the pull request's head is checked out into ./pr as inert data and only read as text. No step
+# builds, installs or runs anything from ./pr. A pull request that edits this file, leak_lint.py
+# or leak_lint_allowlist.txt needs a reviewer's direct look; the green check does not vouch for it.
+name: leak-lint
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ startsWith(github.event_name, 'pull_request') }}
+
+jobs:
+  leak-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for the term list
+        id: terms
+        env:
+          LEAK_LINT_TERMS: ${{ secrets.LEAK_LINT_TERMS }}
+        run: |
+          if [ -z "$LEAK_LINT_TERMS" ]; then
+            echo "::warning::leak-lint SKIPPED: the LEAK_LINT_TERMS secret is not available to this run (not set on the repository, or a pull request from a fork or Dependabot). Nothing was scanned."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout base (trusted, provides the scanner)
+        if: steps.terms.outputs.present == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Checkout pull request head into ./pr (inert data, never executed)
+        if: steps.terms.outputs.present == 'true' && github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        if: steps.terms.outputs.present == 'true'
+        with: { python-version: "3.12" }
+
+      - name: Scan
+        if: steps.terms.outputs.present == 'true'
+        env:
+          LEAK_LINT_TERMS: ${{ secrets.LEAK_LINT_TERMS }}
+          SCAN_ROOT: ${{ github.event_name == 'pull_request' && 'pr' || '.' }}
+          # The repository and its logs are public: never print which term matched.
+          LEAK_LINT_REVEAL: "false"
+        run: |
+          # On the first pull request that adds this workflow the base has no scanner yet.
+          if [ ! -f .github/leak_lint.py ]; then
+            echo "::warning::leak-lint SKIPPED: the base commit has no .github/leak_lint.py yet (the pull request that adds it). Nothing was scanned."
+            exit 0
+          fi
+          python .github/leak_lint.py "$SCAN_ROOT"
+
+  # The scanner's own tests. No secret; runs the pull request's merge commit.
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install "pytest>=7"
+      - run: python -m pytest .github/test_leak_lint.py -q
