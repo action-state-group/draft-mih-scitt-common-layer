@@ -1,0 +1,39 @@
+name: Problem with the text
+description: One problem in the draft, with the section it is in.
+title: "§<section>: <short statement of the problem>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue per problem. Opening an issue is an IETF Contribution: see CONTRIBUTING.md and the Note Well (https://www.ietf.org/about/note-well/).
+  - type: input
+    id: revision
+    attributes:
+      label: Revision
+      description: The revision you read, for example draft-mih-scitt-common-layer-00, or a commit SHA of this repository.
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      description: Section number and title, for example "5.1 Identifier Rules" or "Open Issue 9".
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What the text says, quoted, and what is wrong or unclear about it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change (optional)
+      description: Replacement text, or the direction of the change. A pull request with the text is also welcome.
+  - type: textarea
+    id: source
+    attributes:
+      label: Source (optional)
+      description: A draft, RFC, or running code or vectors pinned to a full commit SHA that supports the change.
