@@ -388,6 +388,17 @@ claims are true (Section 18).
 
 # Order, Time and Completeness from Signed Data {#order}
 
+Completeness and order. A third party often needs more than proof that a
+record exists. To judge whether anything registered was left out, it needs
+each record's position in a log whose size and root are signed, every entry
+in the range, consistency between the log states compared, and assurance
+that others see the same log. This cannot show what was never registered.
+To judge whether an approval preceded an action, it needs evidence that the
+approval existed before the action, not only that both records exist. A
+time asserted by the records' own signers cannot show this; it has to rest
+on something they could not choose afterwards. Even then, the evidence
+shows the order of the records, not when the action took effect.
+
 TS order need not match issuance order unless the Registration Policy
 says so, and an Issuer can submit only some statements ({{RFC9943}},
 Sections 9.1 and 9.3). In {{OAR}} (Section 8.2) the key
@@ -583,6 +594,7 @@ recorded absence.
 {:numbered="false"}
 
 * Started from -00 as submitted.
+* {{order}}: opening paragraph on completeness and order (Bassem Kudsi).
 {: spacing="compact"}
 
 # Contributors
@@ -599,4 +611,6 @@ recorded absence.
 # Acknowledgments
 {:numbered="false"}
 
-The authors thank Dick Brooks, Henk Birkholz and Amaury Chamayou.
+The authors thank Dick Brooks, Henk Birkholz and Amaury Chamayou, and
+Bassem Kudsi for the paragraph that opens {{order}} and for reporting
+that tree sizes and leaf indices in RFC 9942 proofs are not signed.
