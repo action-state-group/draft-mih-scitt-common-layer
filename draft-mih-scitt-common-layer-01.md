@@ -12,7 +12,7 @@ keyword:
  - Signed Statement
  - reference
 stand_alone: yes
-pi: {toc: "no", sortrefs: "yes", symrefs: "yes"}
+pi: {toc: "yes", sortrefs: "yes", symrefs: "yes"}
 
 author:
  - name: Steven Mih
@@ -672,6 +672,7 @@ recorded absence.
 * {{use-cases}}: publisher register case with accepted, refused and indeterminate examples, and the {{DFR}} reference (Thomas Meister).
 * Ravish Malhotra's address corrected; {{order}} quotes and cites the passages that are {{OAR}}'s wording; {{OAR}} vectors pinned in {{vectors}}.
 * {{vectors}}: {{STMT-ID-CASES}} at d6772f58 is the first frozen vector set for Open Issues 4 and 9 (Konrad Gruszka; read by Shady Ismail, Tiago Pinto and Ziya Yetiş).
+* Table of contents added (the document is now over 15 pages).
 {: spacing="compact"}
 
 # Contributors

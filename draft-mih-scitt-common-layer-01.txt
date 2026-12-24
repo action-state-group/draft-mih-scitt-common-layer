@@ -67,6 +67,33 @@ Internet-Draft             SCITT Common Layer              December 2026
    described in Section 4.e of the Trust Legal Provisions and are
    provided without warranty as described in the Revised BSD License.
 
+Table of Contents
+
+   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   2
+     1.1.  Problem Statement . . . . . . . . . . . . . . . . . . . .   2
+   2.  Conventions and Terminology . . . . . . . . . . . . . . . . .   3
+   3.  Envelope  . . . . . . . . . . . . . . . . . . . . . . . . . .   4
+   4.  Statement Typing  . . . . . . . . . . . . . . . . . . . . . .   4
+   5.  Statement Identification  . . . . . . . . . . . . . . . . . .   4
+     5.1.  Identifier Rules  . . . . . . . . . . . . . . . . . . . .   5
+     5.2.  Digest Roles  . . . . . . . . . . . . . . . . . . . . . .   5
+   6.  Cross-Statement References  . . . . . . . . . . . . . . . . .   6
+   7.  Order, Time and Completeness from Signed Data . . . . . . . .   7
+   8.  Registration Policy Hooks . . . . . . . . . . . . . . . . . .   9
+   9.  Use Cases . . . . . . . . . . . . . . . . . . . . . . . . . .   9
+   10. Conformance Test Vectors  . . . . . . . . . . . . . . . . . .  10
+   11. Open Issues . . . . . . . . . . . . . . . . . . . . . . . . .  11
+   12. Security Considerations . . . . . . . . . . . . . . . . . . .  12
+   13. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  12
+   14. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  13
+   15. References  . . . . . . . . . . . . . . . . . . . . . . . . .  13
+     15.1.  Normative References . . . . . . . . . . . . . . . . . .  13
+     15.2.  Informative References . . . . . . . . . . . . . . . . .  13
+   Appendix A.  Topics Left to Other Documents . . . . . . . . . . .  17
+   Changes since -00 . . . . . . . . . . . . . . . . . . . . . . . .  17
+   Contributors  . . . . . . . . . . . . . . . . . . . . . . . . . .  18
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  18
+   Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  18
 
 1.  Introduction
 
@@ -74,6 +101,18 @@ Internet-Draft             SCITT Common Layer              December 2026
 
    Drafts that register records as Signed Statements [RFC9943] repeat a
    thin common layer in ways that do not line up:
+
+
+
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                  [Page 2]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
    *  Identification: [RFC9943] defines no statement identifier; iss and
       sub group statements but do not select one ([SLIDES-127-ID], slide
@@ -106,14 +145,6 @@ Internet-Draft             SCITT Common Layer              December 2026
    addresses the common rules needed to resolve and compare references
    across statement types and Transparency Services.
 
-
-
-
-Mih, et al.               Expires 26 June 2027                  [Page 2]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
 2.  Conventions and Terminology
 
    The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
@@ -130,6 +161,14 @@ Internet-Draft             SCITT Common Layer              December 2026
    Policy are as in [RFC9943].  A statement reference names a target
    Signed Statement and its identifier rule, the algorithm and exact
    input bytes that compute the value ([STMT-ID], Section 4.1, A1).
+
+
+
+
+Mih, et al.               Expires 26 June 2027                  [Page 3]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
 3.  Envelope
 
@@ -161,15 +200,6 @@ Internet-Draft             SCITT Common Layer              December 2026
    canonicalization algorithm, and verifiers MUST NOT guess it from the
    payload shape.
 
-
-
-
-
-Mih, et al.               Expires 26 June 2027                  [Page 3]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
 4.  Statement Typing
 
    The IETF 127 use case names an object type (subjectType, what is
@@ -184,6 +214,17 @@ Internet-Draft             SCITT Common Layer              December 2026
    statements the same.
 
 5.  Statement Identification
+
+
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                  [Page 4]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
 5.1.  Identifier Rules
 
@@ -214,18 +255,6 @@ Internet-Draft             SCITT Common Layer              December 2026
       for a COSE_Sign1 the whole envelope ([VERDICT], Sections 2.1 and
       7).
 
-
-
-
-
-
-
-
-Mih, et al.               Expires 26 June 2027                  [Page 4]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    Two different digests over two named objects of one statement are not
    by themselves an error ([STMT-ID], Section 5.4).  A CBOR item has
    more than one valid encoding, so a digest over transmitted bytes
@@ -243,6 +272,16 @@ Internet-Draft             SCITT Common Layer              December 2026
       Section 6.7.1 (record-hash); its exact bytes in [VERDICT]
       Section 2.1, which a checker computes from the bytes it holds
       (Section 4.2).
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                  [Page 5]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
    *  Evidence citation, over the exact bytes of an item a record cites,
       for a signed envelope including the envelope; another digest of
       the item, such as one over its payload, does not replace it
@@ -274,14 +313,6 @@ Internet-Draft             SCITT Common Layer              December 2026
    In the protected header: cpb-refs carries typed digest references
    (type, purpose, digest_alg, digest) and MUST NOT occur in the
    unprotected header ([CPB], Section 9.3), which the signature does not
-
-
-
-Mih, et al.               Expires 26 June 2027                  [Page 5]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    cover ([RFC9052], Section 4.4); [STMT-ID] (Appendix A.1) has a
    private-use example only.  Such a reference is signed and readable
    without the payload, which is opaque to the TS ([RFC9943],
@@ -299,6 +330,14 @@ Internet-Draft             SCITT Common Layer              December 2026
    structure, profile-selected fields); a checker given a digest without
    its rule cannot tell which bytes it names, so a rule comparing a
    reference with a cited item takes the digest rule as an input and
+
+
+
+Mih, et al.               Expires 26 June 2027                  [Page 6]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
    names the result when it is absent ([VERDICT], Section 7).  A pinned
    vector's reference digest matches under the to-be-signed rule, not
    under the exact-envelope rule, and is indeterminate with no rule
@@ -330,19 +369,30 @@ Internet-Draft             SCITT Common Layer              December 2026
    signed, every entry in the range, consistency between the log states
    compared, and assurance that others see the same log.  This cannot
    show what was never registered.  To judge whether an approval
-
-
-
-Mih, et al.               Expires 26 June 2027                  [Page 6]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    preceded an action, it needs evidence that the approval existed
    before the action, not only that both records exist.  A time asserted
    by the records' own signers cannot show this; it has to rest on
    something they could not choose afterwards.  Even then, the evidence
    shows the order of the records, not when the action took effect.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                  [Page 7]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
    TS order need not match issuance order unless the Registration Policy
    says so, and an Issuer can submit only some statements ([RFC9943],
@@ -386,18 +436,19 @@ Internet-Draft             SCITT Common Layer              December 2026
    only up to the latest checkpoint, and only where it takes the log
    size from signed data" ([OAR], Section 9.3); completeness against
    records never presented is not a property of the presented set
-
-
-
-Mih, et al.               Expires 26 June 2027                  [Page 7]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    ([NOA], Section 5.2); completeness holds over a declared population
    (account, rail, window), which the report MUST name ([CED-CORE],
    Section 12); for decisions the population is decider, channel, window
    ([CED-DEC], Section 3).
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                  [Page 8]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
 8.  Registration Policy Hooks
 
@@ -442,19 +493,19 @@ Internet-Draft             SCITT Common Layer              December 2026
       header "inputs" reference of version 1, registered as entry
       a09b20d38d229a688871e9069485c430fa9c96e8e674b78749dc00cbebe41a7e,
       carries a 32-byte digest but names no identifier rule, and more
-
-
-
-Mih, et al.               Expires 26 June 2027                  [Page 8]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
       than one rule gives such a value (Section 5; [STMT-ID],
       Section 4.1; [VERDICT], Section 7).  A result of a check on
       records is not a RATS Attestation Result, which a Verifier
       produces about an Attester ([RFC9334], Sections 4.2 and 8.4).
    *  Reliance on a published fact, late correction: [FIGURE] Section 7.
+
+
+
+Mih, et al.               Expires 26 June 2027                  [Page 9]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
    *  Publisher register, release succession and entry correction: [DFR]
       v0.2.2 revision Sections 2 and 4; vectors at commit
       7d34c186c5524e6bb17f7f63ee5c336198377ed7, file conformance/
@@ -498,19 +549,19 @@ Internet-Draft             SCITT Common Layer              December 2026
       and the SHA-256 of each file at that commit.
    *  [CEG] Appendix B: commit 732c44847cc8d0e3bd2779fd186b504478584623,
       and the SHA-256 of each file at that commit.
-
-
-
-Mih, et al.               Expires 26 June 2027                  [Page 9]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    *  [NOA] Section 12: commit 4764cab (as abbreviated); [PRIA-REF]:
       URL.
    *  [OAR] Section 10: commit dd1dc0393385048c26b2b47ac543859a1ba6cdd2,
       folders vectors/ and vectors/compat/ (24 cases).
    *  [STMT-ID] Section 6 and Appendix A: bytes in the document itself.
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 10]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
    *  [STMT-ID-CASES] cases for Open Issues 4 and 9: commit
       d6772f582730a5184d99d34c8dc6fe79bdd03a99, and the SHA-256 of each
       file at that commit (Figure 1).  The three base statements differ
@@ -551,17 +602,6 @@ Internet-Draft             SCITT Common Layer              December 2026
 
         Figure 1: SHA-256 of each file of STMT-ID-CASES at d6772f58
 
-
-
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 10]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
 11.  Open Issues
 
    1.  Where object and statement type go: payload, CWT claim ([AEE]),
@@ -569,6 +609,15 @@ Internet-Draft             SCITT Common Layer              December 2026
        43).
    2.  Whether a content type names the payload format generically or
        the registered object specifically ([AEE] versus [AAC]).
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 11]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
    3.  Whether a record has one signed byte form; [AEE] (Section 5.1)
        allows CBOR or JSON, one encoding per chain, never both in one
        chain; [VERDICT] (Section 2.1) has one canonical form; no source
@@ -610,19 +659,20 @@ Internet-Draft             SCITT Common Layer              December 2026
    (Section 5); unprotected-header references are unsigned (Section 6);
    unsigned counts or heads bound nothing (Section 7).
 
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 11]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
 13.  Privacy Considerations
 
    A protected-header reference is visible to the TS and any reader even
    if the payload is withheld or encrypted; erasure ([VCP], Section 6.3
    crypto-shredding; [CEG], Section 4.8 blinding) leaves it unchanged.
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 12]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
 14.  IANA Considerations
 
@@ -666,18 +716,19 @@ Internet-Draft             SCITT Common Layer              December 2026
               December 2026, <https://datatracker.ietf.org/doc/html/
               draft-thaha-scitt-agent-execution-evidence-03>.
 
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 12]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    [BUNDLE]   "AAC Evidence Bundle", Work in Progress, Internet-Draft,
               draft-mih-zhang-agent-disclosure-bundle-03, November 2026,
               <https://datatracker.ietf.org/doc/html/draft-mih-zhang-
               agent-disclosure-bundle-03>.
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 13]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
    [CCF]      "CCF Profile for COSE Receipts", Work in Progress,
               Internet-Draft, draft-ietf-scitt-receipts-ccf-profile-06,
@@ -721,20 +772,19 @@ Internet-Draft             SCITT Common Layer              December 2026
               <https://datatracker.ietf.org/doc/html/draft-mih-sato-
               agent-accountability-composition-02>.
 
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 13]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    [CPB]      "Canonicalization Declaration for SCITT Signed
               Statements", Work in Progress, Internet-Draft, draft-mih-
               sokolov-scitt-payload-binding-06, October 2026,
               <https://datatracker.ietf.org/doc/html/draft-mih-sokolov-
               scitt-payload-binding-06>.
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 14]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
    [CPR]      "Causal Provenance Receipts for Agent Sessions: A SCITT
               Profile", Work in Progress, Internet-Draft, draft-bailey-
@@ -778,19 +828,19 @@ Internet-Draft             SCITT Common Layer              December 2026
               <https://datatracker.ietf.org/doc/html/draft-mih-agent-
               evidence-request-03>.
 
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 14]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    [FIGURE]   "Figure Statements: A SCITT Profile for Published Figures
               Given to AI Agents", Work in Progress, Internet-Draft,
               draft-yetis-scitt-figure-receipts-00, November 2026,
               <https://datatracker.ietf.org/doc/html/draft-yetis-scitt-
               figure-receipts-00>.
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 15]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
    [LIST-NOTE]
               "Statement identification for IETF 127 (scitt mailing
@@ -831,22 +881,22 @@ Internet-Draft             SCITT Common Layer              December 2026
               RFC 9334, January 2023,
               <https://www.rfc-editor.org/info/rfc9334>.
 
-
-
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 15]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    [SLIDES-127-ID]
               "IETF 127 SCITT Working Group SF (slide N = PDF page N)",
               November 2026,
               <https://datatracker.ietf.org/meeting/127/materials/
               slides-127-scitt-ietf-127-scitt-working-group-sf-00>.
+
+
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 16]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
 
    [STMT-ID]  "Requirements and Test Cases for Identifying SCITT Signed
               Statements", Work in Progress, Internet-Draft, draft-
@@ -890,19 +940,20 @@ Appendix A.  Topics Left to Other Documents
    slots, material-action records, signed refusals, and recorded
    absence.
 
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 16]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
 Changes since -00
 
    *  Started from -00 as submitted.
    *  Section 7: opening paragraph on completeness and order (Bassem
       Kudsi).
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 17]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
    *  Section 9: publisher register case with accepted, refused and
       indeterminate examples, and the [DFR] reference (Thomas Meister).
    *  Ravish Malhotra's address corrected; Section 7 quotes and cites
@@ -911,6 +962,7 @@ Changes since -00
    *  Section 10: [STMT-ID-CASES] at d6772f58 is the first frozen vector
       set for Open Issues 4 and 9 (Konrad Gruszka; read by Shady Ismail,
       Tiago Pinto and Ziya Yetiş).
+   *  Table of contents added (the document is now over 15 pages).
 
 Contributors
 
@@ -949,4 +1001,8 @@ Authors' Addresses
 
 
 
-Mih, et al.               Expires 26 June 2027                 [Page 17]
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 18]
