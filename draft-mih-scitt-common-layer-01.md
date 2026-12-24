@@ -173,6 +173,13 @@ informative:
       - name: Thomas Meister
     target: https://github.com/data-fidelity-register/spec/blob/7d34c186c5524e6bb17f7f63ee5c336198377ed7/dfr-v0.2.2-revision.md
     date: 2026-11-27
+  CL-INTEROP:
+    title: "scitt-common-layer-interop: vectors for Open Issues 8 and 9"
+    author:
+      - name: Shady Ismail
+      - name: Tiago Pinto
+    target: https://github.com/titan-capital-forensics/scitt-common-layer-interop/tree/31bc9af57e22d2f74baf0bce315afd6c024a2c27
+    date: 2026-12-07
   COLLECTION:
     title: "Attested Conduct for Anonymous Web Data Collection: Use Cases, Requirements, and a Tiered Model"
     seriesinfo: {Internet-Draft: draft-mckenna-webbotauth-collection-attestation-03}
@@ -505,6 +512,25 @@ A later revision gives each case one accepted and one refused example.
   is not a RATS Attestation Result, which a Verifier produces about an
   Attester ({{RFC9334}}, Sections 4.2 and 8.4).
 * Reliance on a published fact, late correction: {{FIGURE}} Section 7.
+* Supersession named by cti ({{CL-INTEROP}}, file
+  vectors/open_issue_9_cti_collision/cti_collision_triad.json,
+  SHA-256
+  b6ed3e6b09aaba87856da2f8f6adad1bc7e517affab0c788cb01d39cd0ce250f):
+  one Issuer signs s1 and s2 with the same iss, sub and cti
+  (0102...0f10) and different payloads, and s3, with its own cti,
+  names the shared cti in `supersedes-cti` ({{TMIF}}, Figure 2) and
+  also carries the as-registered and ToBeSigned digests of s1.
+  Accepted: the as-registered digest
+  a727565092af6cd4ca8c941e0b5c71d3650e08b13b1b649641fe67dbadd4a964
+  and the ToBeSigned digest
+  1d3d390f9a53198c9dd04618671f56a8409d390ede26dd9e020692b8e8accb6a
+  each select s1 alone. Refused: the cti selects both s1 and s2, so it
+  does not name the statement superseded. After a Receipt is added to
+  s1, both digests still select it, while a digest over the envelope
+  bytes held selects nothing. The same shape arises for a corrected
+  published figure, where the name alone selects both the original and
+  the correction ({{FIGURE}}; Ziya Yetiş's case, TODO(pin): no commit
+  stated yet).
 * Publisher register, release succession and entry correction:
   {{DFR}} v0.2.2 revision Sections 2 and 4; vectors at commit
   7d34c186c5524e6bb17f7f63ee5c336198377ed7, file
@@ -673,6 +699,7 @@ recorded absence.
 * Ravish Malhotra's address corrected; {{order}} quotes and cites the passages that are {{OAR}}'s wording; {{OAR}} vectors pinned in {{vectors}}.
 * {{vectors}}: {{STMT-ID-CASES}} at d6772f58 is the first frozen vector set for Open Issues 4 and 9 (Konrad Gruszka; read by Shady Ismail, Tiago Pinto and Ziya Yetiş).
 * Table of contents added (the document is now over 15 pages).
+* {{use-cases}}: supersession-by-cti case with accepted and refused examples ({{CL-INTEROP}} triad; Tiago Pinto, Shady Ismail), with the corrected-figure case ({{FIGURE}}) as its real-world counterpart.
 {: spacing="compact"}
 
 # Contributors
