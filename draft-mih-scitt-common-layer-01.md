@@ -29,16 +29,27 @@ author:
 normative:
   RFC9052:
     title: "CBOR Object Signing and Encryption (COSE): Structures and Process"
+    author:
+      - name: J. Schaad
     seriesinfo: {STD: 96, RFC: 9052}
     target: https://www.rfc-editor.org/info/rfc9052
     date: 2022-08
   RFC8949:
     title: "Concise Binary Object Representation (CBOR)"
+    author:
+      - name: C. Bormann
+      - name: P. Hoffman
     seriesinfo: {STD: 94, RFC: 8949}
     target: https://www.rfc-editor.org/info/rfc8949
     date: 2020-12
   RFC9943:
     title: "An Architecture for Trustworthy and Transparent Digital Supply Chains"
+    author:
+      - name: H. Birkholz
+      - name: A. Delignat-Lavaud
+      - name: C. Fournet
+      - name: Y. Deshpande
+      - name: S. Lasker
     seriesinfo: {RFC: 9943}
     target: https://www.rfc-editor.org/info/rfc9943
     date: 2026-06
@@ -46,31 +57,57 @@ normative:
 informative:
   RFC9334:
     title: "Remote ATtestation procedureS (RATS) Architecture"
+    author:
+      - name: H. Birkholz
+      - name: D. Thaler
+      - name: M. Richardson
+      - name: N. Smith
+      - name: W. Pan
     seriesinfo: {RFC: 9334}
     target: https://www.rfc-editor.org/info/rfc9334
     date: 2023-01
   CCF:
     title: "CCF Profile for COSE Receipts"
+    author:
+      - name: Henk Birkholz
+      - name: Antoine Delignat-Lavaud
+      - name: Cedric Fournet
+      - name: Amaury Chamayou
     seriesinfo: {Internet-Draft: draft-ietf-scitt-receipts-ccf-profile-06}
     date: 2026-10
   MMR:
     title: "COSE Receipts for MMRs"
+    author:
+      - name: Robin Bryce
+      - name: Jon Geater
     seriesinfo: {Internet-Draft: draft-ietf-scitt-receipts-mmr-profile-01}
     date: 2026-11
   TMIF:
     title: "A SCITT Profile for Falsifiable System Transparency and Software Provenance"
+    author:
+      - name: Ben Laurie
+      - name: Ankur Mathur
+      - name: Tiziano Santoro
+      - name: Pauline Anthonysamy
+      - name: Sarah de Haas
     seriesinfo: {Internet-Draft: draft-laurie-scitt-tmif-profile-00}
     date: 2026-11
   CHARTER:
     title: "Supply Chain Integrity, Transparency, and Trust (scitt) charter, revision 01"
+    author:
+      - org: IETF
     target: https://datatracker.ietf.org/doc/charter-ietf-scitt/01/
     date: 2026-03
   SLIDES-127-ID:
     title: "IETF 127 SCITT Working Group SF (slide N = PDF page N)"
+    author:
+      - org: IETF SCITT Working Group
     target: https://datatracker.ietf.org/meeting/127/materials/slides-127-scitt-ietf-127-scitt-working-group-sf-00
     date: 2026-11
   STMT-ID:
     title: "Requirements and Test Cases for Identifying SCITT Signed Statements"
+    author:
+      - name: Konrad Gruszka
     seriesinfo: {Internet-Draft: draft-gruszka-scitt-statement-identification-05}
     date: 2026-11
   STMT-ID-CASES:
@@ -81,90 +118,142 @@ informative:
     date: 2026-12-04
   OBJ-BIND:
     title: "SCITT Statement Relationship and Protected Object Binding"
+    author:
+      - name: Nobuo Aoki
     seriesinfo: {Internet-Draft: draft-nobuo-scitt-protected-object-binding-00}
     date: 2026-07
   CPB:
     title: "Canonicalization Declaration for SCITT Signed Statements"
+    author:
+      - name: Steven Mih
+      - name: Anton Sokolov
     seriesinfo: {Internet-Draft: draft-mih-sokolov-scitt-payload-binding-06}
     date: 2026-10
   DET-ENC:
     title: "Deterministic Encodings for COSE"
+    author:
+      - name: Steven Mih
+      - name: Anton Sokolov
     seriesinfo: {Internet-Draft: draft-mih-sokolov-cose-deterministic-encodings-04}
     date: 2026-11
   AEE:
     title: "Agent Execution Evidence: A SCITT Profile for Verifiable Records of AI Agent Runs"
+    author:
+      - name: Shameer Thaha
+      - name: Shaibi Shamsudeen
     seriesinfo: {Internet-Draft: draft-thaha-scitt-agent-execution-evidence-03}
     date: 2026-12
   AAC:
     title: "An Agent Action Capsule Profile for SCITT"
+    author:
+      - name: Steven Mih
     seriesinfo: {Internet-Draft: draft-mih-scitt-agent-action-capsule-06}
     date: 2026-11
   COMPOSITION:
     title: "Agent Accountability: Composition and Conformance"
+    author:
+      - name: Steven Mih
+      - name: Tom Sato
+      - name: Iman Schrock
+      - name: Songbo Bu
+      - name: Anton Sokolov
     seriesinfo: {Internet-Draft: draft-mih-sato-agent-accountability-composition-02}
     date: 2026-11
   CEG:
     title: "Signed Attestation Rows of the CIRIS Epistemic Grammar and Their Relationship to SCITT"
+    author:
+      - name: Eric Moore
     seriesinfo: {Internet-Draft: draft-moore-scitt-ciris-ceg-04}
     date: 2026-11
   VERDICT:
     title: "Verdict Records: Results on Claims that Cite Receipts as Evidence"
+    author:
+      - name: Darren Wright
     seriesinfo: {Internet-Draft: draft-wright-verdict-record-05}
     date: 2026-12
   CED-CORE:
     title: "Spend Receipts and Payment Rail Reconciliation for AI Agents"
+    author:
+      - name: Emek Can Doğru
     seriesinfo: {Internet-Draft: draft-dogru-cedulon-core-06}
     date: 2026-11
   CED-DEC:
     title: "Cedulon Decision Profile: Reconciling an Agent's Decisions Against Its Effects"
+    author:
+      - name: Emek Can Doğru
     seriesinfo: {Internet-Draft: draft-dogru-cedulon-decision-profile-04}
     date: 2026-10
   LIST-NOTE:
     title: "Statement identification for IETF 127 (scitt mailing list)"
+    author:
+      - name: Tiago Pinto
     target: https://mailarchive.ietf.org/arch/msg/scitt/SsHbIj2bDs9TdiAsZ37NFUqt5TM/
     date: 2026-09-25
   PRIA-REF:
     title: "agent-evidence-matrix, records/pria-reference"
+    author:
+      - name: Laurent Lemonnier
     target: https://github.com/Laurent-Lemonnier/agent-evidence-matrix/tree/45fe4b1e2deb03d65770d3b085358c468acb7d4c/records/pria-reference
     date: 2026-11-26
   OAR:
     title: "Open Action Record (OAR): Authority, Approval and Outcome Evidence for AI Agent Actions"
+    author:
+      - name: Ravish Malhotra
     seriesinfo: {Internet-Draft: draft-malhotra-scitt-oar-01}
     date: 2026-11
   EL:
     title: "Evidence Layer"
+    author:
+      - name: Steven Mih
     seriesinfo: {Internet-Draft: draft-mih-agent-evidence-layer-01}
     date: 2026-11
   ER:
     title: "An Interaction Model for Requesting Verifiable Evidence"
+    author:
+      - name: Steven Mih
     seriesinfo: {Internet-Draft: draft-mih-agent-evidence-request-03}
     date: 2026-11
   BUNDLE:
     title: "AAC Evidence Bundle"
+    author:
+      - name: Steven Mih
+      - name: Yiqun Zhang
     seriesinfo: {Internet-Draft: draft-mih-zhang-agent-disclosure-bundle-03}
     date: 2026-11
   VCP:
     title: "A SCITT Profile for Verifiable Audit Trails in Algorithmic Trading: The VeritasChain Protocol (VCP)"
+    author:
+      - name: TOKACHI KAMIMURA
     seriesinfo: {Internet-Draft: draft-kamimura-scitt-vcp-07}
     date: 2026-11
   NOA:
     title: "A SCITT Profile for AI-Agent Action Receipts"
+    author:
+      - name: Tora Toraman
     seriesinfo: {Internet-Draft: draft-noa-scitt-ai-agent-receipt-01}
     date: 2026-08
   CPR:
     title: "Causal Provenance Receipts for Agent Sessions: A SCITT Profile"
+    author:
+      - name: Lucas Bailey
     seriesinfo: {Internet-Draft: draft-bailey-scitt-agent-session-receipt-00}
     date: 2026-10
   DPS:
     title: "Decision Provenance for SCITT: binding software releases and agent actions to the decisions behind them"
+    author:
+      - name: Laurent Lemonnier
     seriesinfo: {Internet-Draft: draft-lemonnier-scitt-decision-provenance-03}
     date: 2026-11
   DISPUTE:
     title: "Card-Scheme Dispute Evidence Profile of Signed Decision Receipts"
+    author:
+      - name: Xavier Goshi
     seriesinfo: {Internet-Draft: draft-xg-payment-dispute-profile-03}
     date: 2026-11
   FIGURE:
     title: "Figure Statements: A SCITT Profile for Published Figures Given to AI Agents"
+    author:
+      - name: Ziya Yetiş
     seriesinfo: {Internet-Draft: draft-yetis-scitt-figure-receipts-00}
     date: 2026-11
   DFR:
@@ -182,6 +271,8 @@ informative:
     date: 2026-12-07
   COLLECTION:
     title: "Attested Conduct for Anonymous Web Data Collection: Use Cases, Requirements, and a Tiered Model"
+    author:
+      - name: Sarah McKenna
     seriesinfo: {Internet-Draft: draft-mckenna-webbotauth-collection-attestation-03}
     date: 2026-11
 
@@ -732,6 +823,7 @@ recorded absence.
 * Security Considerations: the 0xa0 digest, the ToBeSigned digest and cti are not interchangeable (ES256 malleability, re-signing).
 * Contributors: Tiago Pinto.
 * Contributors: Thomas Meister. Acknowledgments: Konrad Gruszka, Shady Ismail, Ziya Yetiş.
+* Every reference entry carries its authors.
 {: spacing="compact"}
 
 # Contributors
