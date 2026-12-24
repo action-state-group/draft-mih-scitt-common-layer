@@ -408,6 +408,16 @@ Internet-Draft             SCITT Common Layer              December 2026
    issuer's reach, with one stated exception for issuer values a rule
    names (Section 4.2).
 
+   [AEE] (Section 9) takes order, time and completeness only from signed
+   data: every statement carries a Receipt (step 1); an epoch's
+   inclusion paths match its signed count and positions, since the tree
+   size and leaf index in a Receipt's inclusion proof are not signed
+   (step 7); validity checks use a time the TS signed, not the
+   producer's timestamp alone (steps 4, 5, 9 and 13); and order between
+   registrations comes only from a root and tree size the TS signed
+   together (step 12).  It cites RFC 9942 errata 9316 and 9317 for the
+   unsigned values.
+
    A conforming store's commitment substrate MUST supply append order,
    inclusion, consistency and checkpoint identity; a Receipt proves
    inclusion only, and consistency comes only from consistency proofs
@@ -432,6 +442,14 @@ Internet-Draft             SCITT Common Layer              December 2026
    item 2) records as open that its AnchorRecord count is not yet
    covered by the AnchorRecord signature.  Limits, in the sources'
    terms: an unrecorded event is detectable only through another record
+
+
+
+Mih, et al.               Expires 26 June 2027                  [Page 8]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
    implying it ([VCP], Section 8.5); a verifier "can detect omissions
    only up to the latest checkpoint, and only where it takes the log
    size from signed data" ([OAR], Section 9.3); completeness against
@@ -440,15 +458,6 @@ Internet-Draft             SCITT Common Layer              December 2026
    (account, rail, window), which the report MUST name ([CED-CORE],
    Section 12); for decisions the population is decider, channel, window
    ([CED-DEC], Section 3).
-
-
-
-
-
-Mih, et al.               Expires 26 June 2027                  [Page 8]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
 
 8.  Registration Policy Hooks
 
@@ -489,6 +498,14 @@ Internet-Draft             SCITT Common Layer              December 2026
       62c1670ff2ee6a2a4e0fb7a7a2bcdcbdae9c7c3d5de81855cd4404f06673507e.
       Refused: version 1 cites the list at sequence 3,
       2acaf7a071b9fcd868dbb2d268586196b9fc58b11bf7fa689a808711fa2ead7e;
+
+
+
+Mih, et al.               Expires 26 June 2027                  [Page 9]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
       both lists parse, the bytes differ.  Indeterminate: the protected-
       header "inputs" reference of version 1, registered as entry
       a09b20d38d229a688871e9069485c430fa9c96e8e674b78749dc00cbebe41a7e,
@@ -498,14 +515,6 @@ Internet-Draft             SCITT Common Layer              December 2026
       records is not a RATS Attestation Result, which a Verifier
       produces about an Attester ([RFC9334], Sections 4.2 and 8.4).
    *  Reliance on a published fact, late correction: [FIGURE] Section 7.
-
-
-
-Mih, et al.               Expires 26 June 2027                  [Page 9]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    *  Supersession named by cti ([CL-INTEROP], file
       vectors/open_issue_9_cti_collision/cti_collision_triad.json,
       SHA-256
@@ -545,6 +554,14 @@ Internet-Draft             SCITT Common Layer              December 2026
       the same entry before a one-character correction of its cited
       source URL (openclassrooms to open-classrooms, across 91 entries,
       no value changed), is not a member of A747A5; both entries parse,
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 10]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
       the bytes differ, and the prior release remains served and
       anchored under /releases/. Indeterminate: a 32-byte reference to
       an entry that names no derivation rule, since the seal rule and a
@@ -554,14 +571,6 @@ Internet-Draft             SCITT Common Layer              December 2026
       release.json alone the two are indistinguishable without that
       member ([DFR] Section 2).
    *  Web crawler conduct: [COLLECTION] Sections 3 and 6.1.
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 10]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
    *  Post-quantum Issuer: [CEG] Sections 6.1 and 10.2.
    *  Privacy and erasure; contract variation (no source yet, Open Issue
       7): [VCP] Section 6.3; [CEG] Section 4.8.
@@ -600,15 +609,6 @@ Internet-Draft             SCITT Common Layer              December 2026
    ([COMPOSITION], Section 8.1.6).  This document proposes that a case
    in Section 9 count as settled under the same rule.
 
-   The [STMT-ID-CASES] set is the first frozen vector set for Open
-   Issues 4 and 9: its three statements and two references were read
-   independently by Shady Ismail (a Python and a Rust verifier), Tiago
-   Pinto and Ziya Yetiş.
-
-
-
-
-
 
 
 
@@ -617,6 +617,11 @@ Mih, et al.               Expires 26 June 2027                 [Page 11]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
+
+   The [STMT-ID-CASES] set is the first frozen vector set for Open
+   Issues 4 and 9: its three statements and two references were read
+   independently by Shady Ismail (a Python and a Rust verifier), Tiago
+   Pinto and Ziya Yetiş.
 
    01-original.cose.hex
      286279745eb165bee50fed832cd30823c26b7df5f62c108feee67b3e1646a8b6
@@ -659,11 +664,6 @@ Internet-Draft             SCITT Common Layer              December 2026
        (none: [SLIDES-127-ID], slide 24); [EL] (Sections 5 and 14.2)
        defines one for evidence-store records.
    7.  A source for the contract-variation use case.
-
-
-
-
-
 
 
 
@@ -1069,6 +1069,9 @@ Internet-Draft             SCITT Common Layer              December 2026
    *  Contributors: Thomas Meister.  Acknowledgments: Konrad Gruszka,
       Shady Ismail, Ziya Yetiş.
    *  Every reference entry carries its authors.
+   *  Section 7: [AEE] -03 verification steps (Receipts on every
+      statement, signed counts and positions, TS-signed time, order from
+      a signed root and tree size).
 
 Contributors
 
@@ -1109,9 +1112,6 @@ Authors' Addresses
 
    Ravish Malhotra
    Email: ravish.oar@gmail.com
-
-
-
 
 
 

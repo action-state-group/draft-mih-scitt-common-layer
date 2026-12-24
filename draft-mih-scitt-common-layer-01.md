@@ -523,6 +523,15 @@ time the issuer states is not one (Section 3); every input a step
 relies on MUST come from outside the issuer's reach, with one stated
 exception for issuer values a rule names (Section 4.2).
 
+{{AEE}} (Section 9) takes order, time and completeness only from signed
+data: every statement carries a Receipt (step 1); an epoch's inclusion
+paths match its signed count and positions, since the tree size and
+leaf index in a Receipt's inclusion proof are not signed (step 7);
+validity checks use a time the TS signed, not the producer's timestamp
+alone (steps 4, 5, 9 and 13); and order between registrations comes
+only from a root and tree size the TS signed together (step 12). It
+cites RFC 9942 errata 9316 and 9317 for the unsigned values.
+
 A conforming store's commitment substrate MUST supply append order,
 inclusion, consistency and checkpoint identity; a Receipt proves
 inclusion only, and consistency comes only from consistency proofs
@@ -824,6 +833,7 @@ recorded absence.
 * Contributors: Tiago Pinto.
 * Contributors: Thomas Meister. Acknowledgments: Konrad Gruszka, Shady Ismail, Ziya Yetiş.
 * Every reference entry carries its authors.
+* {{order}}: {{AEE}} -03 verification steps (Receipts on every statement, signed counts and positions, TS-signed time, order from a signed root and tree size).
 {: spacing="compact"}
 
 # Contributors
