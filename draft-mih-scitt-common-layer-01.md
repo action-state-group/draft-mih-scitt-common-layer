@@ -725,6 +725,12 @@ and the 73-leaf live reference by one (Konrad Gruszka). For the
 correction vector, Tiago Pinto's reading counts as one independent
 reading of the commitments and memberships, not of the anchoring.
 
+Worked leaf: the {{DFR}} RFC 6962 vectors (sorted leaves, duplicates
+retained; conformance/merkle-vectors.json at commit
+7d34c186c5524e6bb17f7f63ee5c336198377ed7) are the RFC 6962 side of a
+worked leaf example. Its MMR side, with the leaf aligned to the rule
+of {{MMR}}, is not yet published.
+
 The {{STMT-ID-CASES}} set is the first frozen vector set for Open
 Issues 4 and 9: its three statements and two references were read
 independently by Shady Ismail (a Python and a Rust verifier), Tiago
@@ -862,6 +868,7 @@ recorded absence.
 * {{use-cases}}: software-release case takes Laurent Lemonnier's wording on the two receipts and pins the input archive by SHA-256.
 * {{vectors}}: software-release results recorded separately as reproduced externally, confirmed externally and local.
 * {{vectors}}: reading counts for the {{DFR}} vectors.
+* {{vectors}}: worked leaf example, RFC 6962 side ({{DFR}}).
 {: spacing="compact"}
 
 # Contributors
