@@ -593,7 +593,15 @@ A later revision gives each case one accepted and one refused example.
   (Section 4.4), a changed issuer-signature byte leaves the
   Sig_structure unchanged, so one inclusion check passes while the
   exact-envelope and signature checks fail; with no rule named, a
-  reference comparison is indeterminate ({{PRIA-REF}}).
+  reference comparison is indeterminate ({{PRIA-REF}}). In this
+  example, the iSoluce receipt covers the exact registered envelope and
+  the AAC receipt covers the ToBeSigned digest. Changing only a
+  signature byte changes the first entry and leaves the second
+  unchanged. The relying party verifies the issuer's signature as a
+  separate check. Inputs: archive pria-12dec.zip, SHA-256
+  af84582ae0fb9ae92481c7405b77de30afdfb4c02b4e2cf4a60a290b8f99af21,
+  with both iSoluce receipts (tree sizes 160 and 167, index 159) and
+  the AAC receipt (TODO(pin): no public location for the archive yet).
 * Results of checks on records ({{VERDICT}}, Sections 2.1, 2.2, 7
   and 9; vectors at commit ef6be3d21182f53fc699066b877c6c26d67e3461,
   folder scitt-composition): two versions of one verdict record cite a
@@ -834,6 +842,7 @@ recorded absence.
 * Contributors: Thomas Meister. Acknowledgments: Konrad Gruszka, Shady Ismail, Ziya Yetiş.
 * Every reference entry carries its authors.
 * {{order}}: {{AEE}} -03 verification steps (Receipts on every statement, signed counts and positions, TS-signed time, order from a signed root and tree size).
+* {{use-cases}}: software-release case takes Laurent Lemonnier's wording on the two receipts and pins the input archive by SHA-256.
 {: spacing="compact"}
 
 # Contributors

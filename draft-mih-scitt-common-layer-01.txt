@@ -488,7 +488,24 @@ Internet-Draft             SCITT Common Layer              December 2026
       (Section 4.4), a changed issuer-signature byte leaves the
       Sig_structure unchanged, so one inclusion check passes while the
       exact-envelope and signature checks fail; with no rule named, a
-      reference comparison is indeterminate ([PRIA-REF]).
+      reference comparison is indeterminate ([PRIA-REF]).  In this
+      example, the iSoluce receipt covers the exact registered envelope
+      and the AAC receipt covers the ToBeSigned digest.  Changing only a
+      signature byte changes the first entry and leaves the second
+      unchanged.  The relying party verifies the issuer's signature as a
+      separate check.  Inputs: archive pria-12dec.zip, SHA-256
+      af84582ae0fb9ae92481c7405b77de30afdfb4c02b4e2cf4a60a290b8f99af21,
+      with both iSoluce receipts (tree sizes 160 and 167, index 159) and
+      the AAC receipt (TODO(pin): no public location for the archive
+      yet).
+
+
+
+Mih, et al.               Expires 26 June 2027                  [Page 9]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
    *  Results of checks on records ([VERDICT], Sections 2.1, 2.2, 7 and
       9; vectors at commit ef6be3d21182f53fc699066b877c6c26d67e3461,
       folder scitt-composition): two versions of one verdict record cite
@@ -498,14 +515,6 @@ Internet-Draft             SCITT Common Layer              December 2026
       62c1670ff2ee6a2a4e0fb7a7a2bcdcbdae9c7c3d5de81855cd4404f06673507e.
       Refused: version 1 cites the list at sequence 3,
       2acaf7a071b9fcd868dbb2d268586196b9fc58b11bf7fa689a808711fa2ead7e;
-
-
-
-Mih, et al.               Expires 26 June 2027                  [Page 9]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
       both lists parse, the bytes differ.  Indeterminate: the protected-
       header "inputs" reference of version 1, registered as entry
       a09b20d38d229a688871e9069485c430fa9c96e8e674b78749dc00cbebe41a7e,
@@ -545,6 +554,14 @@ Internet-Draft             SCITT Common Layer              December 2026
       predecessor by that root (chain link).  Accepted: release
       OpenClassrooms-2026-09-27-A747A5 commits to
       89d2e6a6281915095123c18cb7163a2f14a70d0b3333ae864c070ad009639a11,
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 10]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
       its predecessor link equals the root of 74FFA2,
       63003a1b3de25b66427d64cd856c60aa05a1c74c810816f21efa6f2b9019e59a,
       and entry seal
@@ -554,14 +571,6 @@ Internet-Draft             SCITT Common Layer              December 2026
       the same entry before a one-character correction of its cited
       source URL (openclassrooms to open-classrooms, across 91 entries,
       no value changed), is not a member of A747A5; both entries parse,
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 10]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
-
       the bytes differ, and the prior release remains served and
       anchored under /releases/. Indeterminate: a 32-byte reference to
       an entry that names no derivation rule, since the seal rule and a
@@ -602,21 +611,19 @@ Internet-Draft             SCITT Common Layer              December 2026
    *  No commit stated: [CPB] Section 15.1.1 (a branch); [CPR]
       Section 9; [DET-ENC] and [VCP] front matter.
 
-   A vector freezes only after two implementations maintained by
-   different parties consume the same published bytes and match every
-   pinned expectation; changing an input byte, profile pin, expectation,
-   canonicalization rule or mapping restarts that requirement
-   ([COMPOSITION], Section 8.1.6).  This document proposes that a case
-   in Section 9 count as settled under the same rule.
-
-
-
 
 
 Mih, et al.               Expires 26 June 2027                 [Page 11]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
+
+   A vector freezes only after two implementations maintained by
+   different parties consume the same published bytes and match every
+   pinned expectation; changing an input byte, profile pin, expectation,
+   canonicalization rule or mapping restarts that requirement
+   ([COMPOSITION], Section 8.1.6).  This document proposes that a case
+   in Section 9 count as settled under the same rule.
 
    The [STMT-ID-CASES] set is the first frozen vector set for Open
    Issues 4 and 9: its three statements and two references were read
@@ -657,13 +664,6 @@ Internet-Draft             SCITT Common Layer              December 2026
        forbids a second form across chains or profiles.
    4.  Which identifier rule, if any, is the default; the sources select
        none ([STMT-ID], Section 2.1).
-   5.  Whether a TS refuses statements whose protected-header references
-       cite ones it has not registered; [AEE] (Section 7) does so for
-       payload digests; in [CEG] (Section 6.4) the verifier waits.
-   6.  Whether SCITT adopts a relation vocabulary for Signed Statements
-       (none: [SLIDES-127-ID], slide 24); [EL] (Sections 5 and 14.2)
-       defines one for evidence-store records.
-   7.  A source for the contract-variation use case.
 
 
 
@@ -674,6 +674,13 @@ Mih, et al.               Expires 26 June 2027                 [Page 12]
 Internet-Draft             SCITT Common Layer              December 2026
 
 
+   5.  Whether a TS refuses statements whose protected-header references
+       cite ones it has not registered; [AEE] (Section 7) does so for
+       payload digests; in [CEG] (Section 6.4) the verifier waits.
+   6.  Whether SCITT adopts a relation vocabulary for Signed Statements
+       (none: [SLIDES-127-ID], slide 24); [EL] (Sections 5 and 14.2)
+       defines one for evidence-store records.
+   7.  A source for the contract-variation use case.
    8.  Whether every CBOR digest preimage should be deterministically
        encoded, not per profile ([AEE], Section 5; [DET-ENC]); so too
        for JSON in COSE_Sign1 ([AEE], Section 5.1; [VERDICT],
@@ -715,13 +722,6 @@ Internet-Draft             SCITT Common Layer              December 2026
    The as-registered (0xa0) digest of Open Issue 9, the ToBeSigned
    digest and a cti are not interchangeable for deduplication or for
    matching a reference.  With ES256, a valid signature (r, s) has a
-   second valid form (r, n - s), and an Issuer can sign the same content
-   again with a new random value; each leaves the ToBeSigned digest
-   unchanged and changes the as-registered digest ([CL-INTEROP],
-   vectors/open_issue_8_9_vectors.json, es256_tradeoff, accepted by
-   default by two verifiers).  A cti is assigned by the Issuer, not
-   computed from the statement's bytes, and two statements with
-   different signed content can carry the same one (Section 9,
 
 
 
@@ -730,6 +730,13 @@ Mih, et al.               Expires 26 June 2027                 [Page 13]
 Internet-Draft             SCITT Common Layer              December 2026
 
 
+   second valid form (r, n - s), and an Issuer can sign the same content
+   again with a new random value; each leaves the ToBeSigned digest
+   unchanged and changes the as-registered digest ([CL-INTEROP],
+   vectors/open_issue_8_9_vectors.json, es256_tradeoff, accepted by
+   default by two verifiers).  A cti is assigned by the Issuer, not
+   computed from the statement's bytes, and two statements with
+   different signed content can carry the same one (Section 9,
    supersession named by cti).  Two statements equal under one of these
    rules can differ under another, so a check made under one rule says
    nothing about the others.
@@ -771,13 +778,6 @@ Internet-Draft             SCITT Common Layer              December 2026
 
 15.2.  Informative References
 
-   [AAC]      Mih, S., "An Agent Action Capsule Profile for SCITT", Work
-              in Progress, Internet-Draft, draft-mih-scitt-agent-action-
-              capsule-06, November 2026,
-              <https://datatracker.ietf.org/doc/html/draft-mih-scitt-
-              agent-action-capsule-06>.
-
-
 
 
 
@@ -785,6 +785,12 @@ Mih, et al.               Expires 26 June 2027                 [Page 14]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
+
+   [AAC]      Mih, S., "An Agent Action Capsule Profile for SCITT", Work
+              in Progress, Internet-Draft, draft-mih-scitt-agent-action-
+              capsule-06, November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-mih-scitt-
+              agent-action-capsule-06>.
 
    [AEE]      Thaha, S. and S. Shamsudeen, "Agent Execution Evidence: A
               SCITT Profile for Verifiable Records of AI Agent Runs",
@@ -828,12 +834,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               (scitt) charter, revision 01", March 2026,
               <https://datatracker.ietf.org/doc/charter-ietf-scitt/01/>.
 
-   [CL-INTEROP]
-              Ismail, S. and T. Pinto, "scitt-common-layer-interop:
-              vectors for Open Issues 8 and 9", 7 December 2026,
-              <https://github.com/titan-capital-forensics/scitt-common-
-              layer-interop/
-              tree/31bc9af57e22d2f74baf0bce315afd6c024a2c27>.
 
 
 
@@ -841,6 +841,13 @@ Mih, et al.               Expires 26 June 2027                 [Page 15]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
+
+   [CL-INTEROP]
+              Ismail, S. and T. Pinto, "scitt-common-layer-interop:
+              vectors for Open Issues 8 and 9", 7 December 2026,
+              <https://github.com/titan-capital-forensics/scitt-common-
+              layer-interop/
+              tree/31bc9af57e22d2f74baf0bce315afd6c024a2c27>.
 
    [COLLECTION]
               McKenna, S., "Attested Conduct for Anonymous Web Data
@@ -882,13 +889,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               blob/7d34c186c5524e6bb17f7f63ee5c336198377ed7/dfr-
               v0.2.2-revision.md>.
 
-   [DISPUTE]  Goshi, X., "Card-Scheme Dispute Evidence Profile of Signed
-              Decision Receipts", Work in Progress, Internet-Draft,
-              draft-xg-payment-dispute-profile-03, November 2026,
-              <https://datatracker.ietf.org/doc/html/draft-xg-payment-
-              dispute-profile-03>.
-
-
 
 
 
@@ -897,6 +897,12 @@ Mih, et al.               Expires 26 June 2027                 [Page 16]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
+
+   [DISPUTE]  Goshi, X., "Card-Scheme Dispute Evidence Profile of Signed
+              Decision Receipts", Work in Progress, Internet-Draft,
+              draft-xg-payment-dispute-profile-03, November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-xg-payment-
+              dispute-profile-03>.
 
    [DPS]      Lemonnier, L., "Decision Provenance for SCITT: binding
               software releases and agent actions to the decisions
@@ -940,12 +946,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               <https://datatracker.ietf.org/doc/html/draft-noa-scitt-ai-
               agent-receipt-01>.
 
-   [OAR]      Malhotra, R., "Open Action Record (OAR): Authority,
-              Approval and Outcome Evidence for AI Agent Actions", Work
-              in Progress, Internet-Draft, draft-malhotra-scitt-oar-01,
-              November 2026, <https://datatracker.ietf.org/doc/html/
-              draft-malhotra-scitt-oar-01>.
-
 
 
 
@@ -953,6 +953,12 @@ Mih, et al.               Expires 26 June 2027                 [Page 17]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
+
+   [OAR]      Malhotra, R., "Open Action Record (OAR): Authority,
+              Approval and Outcome Evidence for AI Agent Actions", Work
+              in Progress, Internet-Draft, draft-malhotra-scitt-oar-01,
+              November 2026, <https://datatracker.ietf.org/doc/html/
+              draft-malhotra-scitt-oar-01>.
 
    [OBJ-BIND] Aoki, N., "SCITT Statement Relationship and Protected
               Object Binding", Work in Progress, Internet-Draft, draft-
@@ -996,12 +1002,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               Internet-Draft, draft-laurie-scitt-tmif-profile-00,
               November 2026, <https://datatracker.ietf.org/doc/html/
               draft-laurie-scitt-tmif-profile-00>.
-
-
-
-
-
-
 
 
 
@@ -1072,6 +1072,8 @@ Internet-Draft             SCITT Common Layer              December 2026
    *  Section 7: [AEE] -03 verification steps (Receipts on every
       statement, signed counts and positions, TS-signed time, order from
       a signed root and tree size).
+   *  Section 9: software-release case takes Laurent Lemonnier's wording
+      on the two receipts and pins the input archive by SHA-256.
 
 Contributors
 
@@ -1112,8 +1114,6 @@ Authors' Addresses
 
    Ravish Malhotra
    Email: ravish.oar@gmail.com
-
-
 
 
 
