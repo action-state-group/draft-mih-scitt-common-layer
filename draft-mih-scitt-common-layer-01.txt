@@ -92,7 +92,7 @@ Table of Contents
    Appendix A.  Topics Left to Other Documents . . . . . . . . . . .  19
    Changes since -00 . . . . . . . . . . . . . . . . . . . . . . . .  19
    Contributors  . . . . . . . . . . . . . . . . . . . . . . . . . .  19
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  19
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  20
    Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  20
 
 1.  Introduction
@@ -1043,6 +1043,7 @@ Changes since -00
       variants added to Section 10.
    *  Security Considerations: the 0xa0 digest, the ToBeSigned digest
       and cti are not interchangeable (ES256 malleability, re-signing).
+   *  Contributors: Tiago Pinto.
 
 Contributors
 
@@ -1052,12 +1053,11 @@ Contributors
    *  Xavier Goshi
    *  Sankalp Gilda
    *  Justin Dobson
+   *  Tiago Pinto
 
-Acknowledgments
 
-   The authors thank Dick Brooks, Henk Birkholz and Amaury Chamayou, and
-   Bassem Kudsi for the paragraph that opens Section 7 and for reporting
-   that tree sizes and leaf indices in RFC 9942 proofs are not signed.
+
+
 
 
 
@@ -1065,6 +1065,12 @@ Mih, et al.               Expires 26 June 2027                 [Page 19]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
+
+Acknowledgments
+
+   The authors thank Dick Brooks, Henk Birkholz and Amaury Chamayou, and
+   Bassem Kudsi for the paragraph that opens Section 7 and for reporting
+   that tree sizes and leaf indices in RFC 9942 proofs are not signed.
 
 Authors' Addresses
 
@@ -1084,12 +1090,6 @@ Authors' Addresses
 
    Ravish Malhotra
    Email: ravish.oar@gmail.com
-
-
-
-
-
-
 
 
 

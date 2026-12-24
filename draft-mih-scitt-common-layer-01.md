@@ -730,6 +730,7 @@ recorded absence.
 * {{use-cases}}: supersession-by-cti case with accepted and refused examples ({{CL-INTEROP}} triad; Tiago Pinto, Shady Ismail), with the corrected-figure case ({{FIGURE}}) as its real-world counterpart.
 * {{open-issues}} 8 and 9: the as-registered proposal states that "not re-encoded" covers the outer framing (byte-span splice of the unprotected header map to 0xa0); Shady Ismail's 64 outer-framing variants added to {{vectors}}.
 * Security Considerations: the 0xa0 digest, the ToBeSigned digest and cti are not interchangeable (ES256 malleability, re-signing).
+* Contributors: Tiago Pinto.
 {: spacing="compact"}
 
 # Contributors
@@ -741,6 +742,7 @@ recorded absence.
 * Xavier Goshi
 * Sankalp Gilda
 * Justin Dobson
+* Tiago Pinto
 {: spacing="compact"}
 
 # Acknowledgments
