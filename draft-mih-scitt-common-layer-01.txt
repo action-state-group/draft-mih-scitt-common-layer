@@ -82,7 +82,7 @@ Table of Contents
    8.  Registration Policy Hooks . . . . . . . . . . . . . . . . . .   9
    9.  Use Cases . . . . . . . . . . . . . . . . . . . . . . . . . .   9
    10. Conformance Test Vectors  . . . . . . . . . . . . . . . . . .  11
-   11. Open Issues . . . . . . . . . . . . . . . . . . . . . . . . .  12
+   11. Open Issues . . . . . . . . . . . . . . . . . . . . . . . . .  13
    12. Security Considerations . . . . . . . . . . . . . . . . . . .  14
    13. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  14
    14. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  14
@@ -92,8 +92,8 @@ Table of Contents
    Appendix A.  Topics Left to Other Documents . . . . . . . . . . .  19
    Changes since -00 . . . . . . . . . . . . . . . . . . . . . . . .  19
    Contributors  . . . . . . . . . . . . . . . . . . . . . . . . . .  20
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  20
-   Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  20
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  21
+   Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  21
 
 1.  Introduction
 
@@ -635,6 +635,13 @@ Internet-Draft             SCITT Common Layer              December 2026
    confirmed externally on both logs: the payload-byte variant.
    Locating the target from a reference alone has not been tested.
 
+   For the publisher-register case of Section 9: of the [DFR] Merkle
+   vectors, the eight self-contained ones have been read by three
+   independent parties (Xinghua Zhao, Laurent Lemonnier, Konrad Gruszka)
+   and the 73-leaf live reference by one (Konrad Gruszka).  For the
+   correction vector, Tiago Pinto's reading counts as one independent
+   reading of the commitments and memberships, not of the anchoring.
+
    The [STMT-ID-CASES] set is the first frozen vector set for Open
    Issues 4 and 9: its three statements and two references were read
    independently by Shady Ismail (a Python and a Rust verifier), Tiago
@@ -659,13 +666,6 @@ Internet-Draft             SCITT Common Layer              December 2026
    verify.py
      f0c7b06cd2eec46450f3c06a2e852e513f0e0fd7d0deb4babe6ad18ca1d247ba
 
-        Figure 1: SHA-256 of each file of STMT-ID-CASES at d6772f58
-
-11.  Open Issues
-
-   1.  Where object and statement type go: payload, CWT claim ([AEE]),
-       or an unallocated COSE header ([SLIDES-127-ID], slides 24-25,
-       43).
 
 
 
@@ -674,6 +674,13 @@ Mih, et al.               Expires 26 June 2027                 [Page 12]
 Internet-Draft             SCITT Common Layer              December 2026
 
 
+        Figure 1: SHA-256 of each file of STMT-ID-CASES at d6772f58
+
+11.  Open Issues
+
+   1.  Where object and statement type go: payload, CWT claim ([AEE]),
+       or an unallocated COSE header ([SLIDES-127-ID], slides 24-25,
+       43).
    2.  Whether a content type names the payload format generically or
        the registered object specifically ([AEE] versus [AAC]).
    3.  Whether a record has one signed byte form; [AEE] (Section 5.1)
@@ -715,13 +722,6 @@ Internet-Draft             SCITT Common Layer              December 2026
        variants of one statement, 62 give a different value under the
        splice than under a decode and re-encode ([CL-INTEROP]).  [CCF]
        (Section 2.2, data-hash) and [MMR] (Section 4.1, entry-digest)
-       hash the statement as registered with an empty unprotected header
-       map for the entry, so, with that map encoded as 0xa0, a reference
-       and a Receipt name the same bytes.  The Issuer signature is
-       checked as a separate step.
-
-
-
 
 
 
@@ -729,6 +729,11 @@ Mih, et al.               Expires 26 June 2027                 [Page 13]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
+
+       hash the statement as registered with an empty unprotected header
+       map for the entry, so, with that map encoded as 0xa0, a reference
+       and a Receipt name the same bytes.  The Issuer signature is
+       checked as a separate step.
 
 12.  Security Considerations
 
@@ -773,11 +778,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               Words", BCP 14, RFC 8174, May 2017,
               <https://www.rfc-editor.org/rfc/rfc8174>.
 
-   [RFC8949]  Bormann, C. and P. Hoffman, "Concise Binary Object
-              Representation (CBOR)", STD 94, RFC 8949, December 2020,
-              <https://www.rfc-editor.org/info/rfc8949>.
-
-
 
 
 
@@ -785,6 +785,10 @@ Mih, et al.               Expires 26 June 2027                 [Page 14]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
+
+   [RFC8949]  Bormann, C. and P. Hoffman, "Concise Binary Object
+              Representation (CBOR)", STD 94, RFC 8949, December 2020,
+              <https://www.rfc-editor.org/info/rfc8949>.
 
    [RFC9052]  Schaad, J., "CBOR Object Signing and Encryption (COSE):
               Structures and Process", STD 96, RFC 9052, August 2022,
@@ -829,11 +833,7 @@ Internet-Draft             SCITT Common Layer              December 2026
               <https://datatracker.ietf.org/doc/html/draft-dogru-
               cedulon-core-06>.
 
-   [CED-DEC]  Doğru, E. C., "Cedulon Decision Profile: Reconciling an
-              Agent's Decisions Against Its Effects", Work in Progress,
-              Internet-Draft, draft-dogru-cedulon-decision-profile-04,
-              October 2026, <https://datatracker.ietf.org/doc/html/
-              draft-dogru-cedulon-decision-profile-04>.
+
 
 
 
@@ -841,6 +841,12 @@ Mih, et al.               Expires 26 June 2027                 [Page 15]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
+
+   [CED-DEC]  Doğru, E. C., "Cedulon Decision Profile: Reconciling an
+              Agent's Decisions Against Its Effects", Work in Progress,
+              Internet-Draft, draft-dogru-cedulon-decision-profile-04,
+              October 2026, <https://datatracker.ietf.org/doc/html/
+              draft-dogru-cedulon-decision-profile-04>.
 
    [CEG]      Moore, E., "Signed Attestation Rows of the CIRIS Epistemic
               Grammar and Their Relationship to SCITT", Work in
@@ -881,12 +887,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               2026, <https://datatracker.ietf.org/doc/html/draft-mih-
               sokolov-scitt-payload-binding-06>.
 
-   [CPR]      Bailey, L., "Causal Provenance Receipts for Agent
-              Sessions: A SCITT Profile", Work in Progress, Internet-
-              Draft, draft-bailey-scitt-agent-session-receipt-00,
-              October 2026, <https://datatracker.ietf.org/doc/html/
-              draft-bailey-scitt-agent-session-receipt-00>.
-
 
 
 
@@ -897,6 +897,12 @@ Mih, et al.               Expires 26 June 2027                 [Page 16]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
+
+   [CPR]      Bailey, L., "Causal Provenance Receipts for Agent
+              Sessions: A SCITT Profile", Work in Progress, Internet-
+              Draft, draft-bailey-scitt-agent-session-receipt-00,
+              October 2026, <https://datatracker.ietf.org/doc/html/
+              draft-bailey-scitt-agent-session-receipt-00>.
 
    [DET-ENC]  Mih, S. and A. Sokolov, "Deterministic Encodings for
               COSE", Work in Progress, Internet-Draft, draft-mih-
@@ -940,12 +946,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               November 2026, <https://datatracker.ietf.org/doc/html/
               draft-yetis-scitt-figure-receipts-00>.
 
-   [LIST-NOTE]
-              Pinto, T., "Statement identification for IETF 127 (scitt
-              mailing list)", 25 September 2026,
-              <https://mailarchive.ietf.org/arch/msg/scitt/
-              SsHbIj2bDs9TdiAsZ37NFUqt5TM/>.
-
 
 
 
@@ -953,6 +953,12 @@ Mih, et al.               Expires 26 June 2027                 [Page 17]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
+
+   [LIST-NOTE]
+              Pinto, T., "Statement identification for IETF 127 (scitt
+              mailing list)", 25 September 2026,
+              <https://mailarchive.ietf.org/arch/msg/scitt/
+              SsHbIj2bDs9TdiAsZ37NFUqt5TM/>.
 
    [MMR]      Bryce, R. and J. Geater, "COSE Receipts for MMRs", Work in
               Progress, Internet-Draft, draft-ietf-scitt-receipts-mmr-
@@ -995,12 +1001,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               <https://datatracker.ietf.org/meeting/127/materials/
               slides-127-scitt-ietf-127-scitt-working-group-sf-00>.
 
-   [STMT-ID]  Gruszka, K., "Requirements and Test Cases for Identifying
-              SCITT Signed Statements", Work in Progress, Internet-
-              Draft, draft-gruszka-scitt-statement-identification-05,
-              November 2026, <https://datatracker.ietf.org/doc/html/
-              draft-gruszka-scitt-statement-identification-05>.
-
 
 
 
@@ -1009,6 +1009,12 @@ Mih, et al.               Expires 26 June 2027                 [Page 18]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
+
+   [STMT-ID]  Gruszka, K., "Requirements and Test Cases for Identifying
+              SCITT Signed Statements", Work in Progress, Internet-
+              Draft, draft-gruszka-scitt-statement-identification-05,
+              November 2026, <https://datatracker.ietf.org/doc/html/
+              draft-gruszka-scitt-statement-identification-05>.
 
    [STMT-ID-CASES]
               Gruszka, K., "Statement identification test package for
@@ -1052,12 +1058,6 @@ Changes since -00
    *  Started from -00 as submitted.
    *  Section 7: opening paragraph on completeness and order (Bassem
       Kudsi).
-   *  Section 9: publisher register case with accepted, refused and
-      indeterminate examples, and the [DFR] reference (Thomas Meister).
-   *  Ravish Malhotra's address corrected; Section 7 quotes and cites
-      the passages that are [OAR]'s wording; [OAR] vectors pinned in
-      Section 10.
-
 
 
 
@@ -1066,6 +1066,11 @@ Mih, et al.               Expires 26 June 2027                 [Page 19]
 Internet-Draft             SCITT Common Layer              December 2026
 
 
+   *  Section 9: publisher register case with accepted, refused and
+      indeterminate examples, and the [DFR] reference (Thomas Meister).
+   *  Ravish Malhotra's address corrected; Section 7 quotes and cites
+      the passages that are [OAR]'s wording; [OAR] vectors pinned in
+      Section 10.
    *  Section 10: [STMT-ID-CASES] at d6772f58 is the first frozen vector
       set for Open Issues 4 and 9 (Konrad Gruszka; read by Shady Ismail,
       Tiago Pinto and Ziya Yetiş).
@@ -1090,6 +1095,7 @@ Internet-Draft             SCITT Common Layer              December 2026
       on the two receipts and pins the input archive by SHA-256.
    *  Section 10: software-release results recorded separately as
       reproduced externally, confirmed externally and local.
+   *  Section 10: reading counts for the [DFR] vectors.
 
 Contributors
 
@@ -1102,6 +1108,20 @@ Contributors
    *  Tiago Pinto
    *  Thomas Meister
 
+
+
+
+
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 20]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
 Acknowledgments
 
    The authors thank Dick Brooks, Henk Birkholz and Amaury Chamayou, and
@@ -1113,14 +1133,6 @@ Acknowledgments
    [STMT-ID-CASES] package and the corrected-figure case.
 
 Authors' Addresses
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 20]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
 
    Steven Mih
    Action State Group
@@ -1138,18 +1150,6 @@ Internet-Draft             SCITT Common Layer              December 2026
 
    Ravish Malhotra
    Email: ravish.oar@gmail.com
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

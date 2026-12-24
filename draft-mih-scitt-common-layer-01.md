@@ -718,6 +718,13 @@ held authority at the time is a separate question. Local result,
 until confirmed externally on both logs: the payload-byte variant.
 Locating the target from a reference alone has not been tested.
 
+For the publisher-register case of {{use-cases}}: of the {{DFR}}
+Merkle vectors, the eight self-contained ones have been read by three
+independent parties (Xinghua Zhao, Laurent Lemonnier, Konrad Gruszka)
+and the 73-leaf live reference by one (Konrad Gruszka). For the
+correction vector, Tiago Pinto's reading counts as one independent
+reading of the commitments and memberships, not of the anchoring.
+
 The {{STMT-ID-CASES}} set is the first frozen vector set for Open
 Issues 4 and 9: its three statements and two references were read
 independently by Shady Ismail (a Python and a Rust verifier), Tiago
@@ -854,6 +861,7 @@ recorded absence.
 * {{order}}: {{AEE}} -03 verification steps (Receipts on every statement, signed counts and positions, TS-signed time, order from a signed root and tree size).
 * {{use-cases}}: software-release case takes Laurent Lemonnier's wording on the two receipts and pins the input archive by SHA-256.
 * {{vectors}}: software-release results recorded separately as reproduced externally, confirmed externally and local.
+* {{vectors}}: reading counts for the {{DFR}} vectors.
 {: spacing="compact"}
 
 # Contributors
