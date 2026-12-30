@@ -726,12 +726,13 @@ the same rule.
 
 For the software-release case of {{use-cases}}, results are recorded
 by who obtained them. Reproduced outside the submitter's reader
-(Konrad Gruszka): both inclusion results on the original statement
-and on the signature-byte variant. Confirmed externally: the issuer
+(Konrad Gruszka): both inclusion results on the original statement,
+on the signature-byte variant and on the payload-byte variant; on the
+last, both reference comparisons and the issuer signature also fail,
+as expected. Confirmed externally: the issuer
 signature verifies under the pinned issuer key and fails when its last
 bit is flipped; the reviewer took that key as supplied, so whether it
-held authority at the time is a separate question. Local result,
-until confirmed externally on both logs: the payload-byte variant.
+held authority at the time is a separate question.
 Locating the target from a reference alone has not been tested.
 
 For the publisher-register case of {{use-cases}}: of the {{DFR}}
@@ -883,7 +884,7 @@ recorded absence.
 * Every reference entry carries its authors.
 * {{order}}: {{AEE}} -03 verification steps (Receipts on every statement, signed counts and positions, TS-signed time, order from a signed root and tree size).
 * {{use-cases}}: software-release case takes Laurent Lemonnier's wording on the two receipts and pins the input archive by SHA-256.
-* {{vectors}}: software-release results recorded separately as reproduced externally, confirmed externally and local.
+* {{vectors}}: software-release results recorded by who obtained them; the payload-byte variant is now reproduced externally on both logs.
 * {{vectors}}: reading counts for the {{DFR}} vectors.
 * {{vectors}}: worked leaf example, RFC 6962 side ({{DFR}}).
 * {{use-cases}}: contract-variation case on its own, sourced from {{OCDS}} Example 2 and {{VERDICT}} Section 6, separate from privacy and erasure; Open Issue 7 answered as a sourcing question (Laurent Lemonnier, Darren Wright).
