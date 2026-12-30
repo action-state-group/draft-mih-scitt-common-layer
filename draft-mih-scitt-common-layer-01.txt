@@ -581,8 +581,18 @@ Internet-Draft             SCITT Common Layer              December 2026
       member ([DFR] Section 2).
    *  Web crawler conduct: [COLLECTION] Sections 3 and 6.1.
    *  Post-quantum Issuer: [CEG] Sections 6.1 and 10.2.
-   *  Privacy and erasure; contract variation (no source yet, Open Issue
-      7): [VCP] Section 6.3; [CEG] Section 4.8.
+   *  Privacy and erasure: [VCP] Section 6.3 and [CEG] Section 4.8.
+   *  Contract variation after work starts.  [OCDS] Example 2
+      illustrates links between the releases before and after an
+      amendment.  In this example the amendment applies to a pending
+      milestone.  The example policy releases a payment verdict citing
+      the amended terms and renewed approval.  It withholds release when
+      the verdict cites the old terms, so the dependent clearance rule
+      does not run.  The receipt for completed work keeps its original
+      basis.  On reassessment, the issuer writes a new verdict record as
+      described in [VERDICT], Section 6.  The check finds affected
+      verdicts only within a declared inventory.  The example remains
+      open under the interoperability rule of Section 10.
 
 10.  Conformance Test Vectors
 
@@ -599,6 +609,15 @@ Internet-Draft             SCITT Common Layer              December 2026
    *  [OAR] Section 10: commit dd1dc0393385048c26b2b47ac543859a1ba6cdd2,
       folders vectors/ and vectors/compat/ (24 cases).
    *  [STMT-ID] Section 6 and Appendix A: bytes in the document itself.
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 11]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
    *  [CL-INTEROP] outer framing, Open Issues 8 and 9: commit
       31bc9af57e22d2f74baf0bce315afd6c024a2c27, experiments/results.json
       (64 outer-framing variants of the [STMT-ID-CASES] statement
@@ -610,13 +629,6 @@ Internet-Draft             SCITT Common Layer              December 2026
       from their counterparts in [STMT-ID] Appendix A.1.
    *  No commit stated: [CPB] Section 15.1.1 (a branch); [CPR]
       Section 9; [DET-ENC] and [VCP] front matter.
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 11]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
 
    A vector freezes only after two implementations maintained by
    different parties consume the same published bytes and match every
@@ -652,18 +664,6 @@ Internet-Draft             SCITT Common Layer              December 2026
    Issues 4 and 9: its three statements and two references were read
    independently by Shady Ismail (a Python and a Rust verifier), Tiago
    Pinto and Ziya Yetiş.
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -714,14 +714,14 @@ Internet-Draft             SCITT Common Layer              December 2026
    6.  Whether SCITT adopts a relation vocabulary for Signed Statements
        (none: [SLIDES-127-ID], slide 24); [EL] (Sections 5 and 14.2)
        defines one for evidence-store records.
-   7.  A source for the contract-variation use case.
-
-
-
-
-
-
-
+   7.  The sources cited in Section 9 resolve the contract-variation
+       sourcing question.
+   8.  Whether every CBOR digest preimage should be deterministically
+       encoded, not per profile ([AEE], Section 5; [DET-ENC]); so too
+       for JSON in COSE_Sign1 ([AEE], Section 5.1; [VERDICT],
+       Section 3.1), where [VERDICT] sorts by UTF-16 code units over
+       ASCII-only names, equal to code-point order (Section 2.1).  Of 64
+       outer-framing variants of one validly signed statement, 1 meets
 
 
 
@@ -730,12 +730,6 @@ Mih, et al.               Expires 26 June 2027                 [Page 13]
 Internet-Draft             SCITT Common Layer              December 2026
 
 
-   8.  Whether every CBOR digest preimage should be deterministically
-       encoded, not per profile ([AEE], Section 5; [DET-ENC]); so too
-       for JSON in COSE_Sign1 ([AEE], Section 5.1; [VERDICT],
-       Section 3.1), where [VERDICT] sorts by UTF-16 code units over
-       ASCII-only names, equal to code-point order (Section 2.1).  Of 64
-       outer-framing variants of one validly signed statement, 1 meets
        the Core Deterministic Encoding Requirements ([CL-INTEROP]); the
        proposed answer to Open Issue 9 hashes the outer framing as
        registered rather than requiring it to be deterministic.
@@ -778,6 +772,12 @@ Internet-Draft             SCITT Common Layer              December 2026
    default by two verifiers).  A cti is assigned by the Issuer, not
    computed from the statement's bytes, and two statements with
    different signed content can carry the same one (Section 9,
+   supersession named by cti).  Two statements equal under one of these
+   rules can differ under another, so a check made under one rule says
+   nothing about the others.
+
+
+
 
 
 
@@ -785,10 +785,6 @@ Mih, et al.               Expires 26 June 2027                 [Page 14]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
-
-   supersession named by cti).  Two statements equal under one of these
-   rules can differ under another, so a check made under one rule says
-   nothing about the others.
 
 13.  Privacy Considerations
 
@@ -832,6 +828,10 @@ Internet-Draft             SCITT Common Layer              December 2026
               capsule-06, November 2026,
               <https://datatracker.ietf.org/doc/html/draft-mih-scitt-
               agent-action-capsule-06>.
+
+
+
+
 
 
 
@@ -1016,6 +1016,12 @@ Internet-Draft             SCITT Common Layer              December 2026
               <https://datatracker.ietf.org/doc/html/draft-nobuo-scitt-
               protected-object-binding-00>.
 
+   [OCDS]     Open Contracting Partnership, "Open Contracting Data
+              Standard 1.1.5: Updates and amendments", n.d.,
+              <https://standard.open-
+              contracting.org/latest/en/guidance/map/
+              amendments/#example-2-contract-amendment>.
+
    [PRIA-REF] Lemonnier, L., "agent-evidence-matrix, records/pria-
               reference", 26 November 2026, <https://github.com/Laurent-
               Lemonnier/agent-evidence-
@@ -1052,12 +1058,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               Internet-Draft, draft-laurie-scitt-tmif-profile-00,
               November 2026, <https://datatracker.ietf.org/doc/html/
               draft-laurie-scitt-tmif-profile-00>.
-
-
-
-
-
-
 
 
 
@@ -1134,6 +1134,10 @@ Internet-Draft             SCITT Common Layer              December 2026
       reproduced externally, confirmed externally and local.
    *  Section 10: reading counts for the [DFR] vectors.
    *  Section 10: worked leaf example, RFC 6962 side ([DFR]).
+   *  Section 9: contract-variation case on its own, sourced from [OCDS]
+      Example 2 and [VERDICT] Section 6, separate from privacy and
+      erasure; Open Issue 7 answered as a sourcing question (Laurent
+      Lemonnier, Darren Wright).
 
 Contributors
 
@@ -1168,22 +1172,18 @@ Authors' Addresses
    Email: laurent@isoluce.net
 
 
-   Shameer Thaha
-   Email: shameerthaha@gmail.com
-
-
 
 Mih, et al.               Expires 26 June 2027                 [Page 21]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
 
+   Shameer Thaha
+   Email: shameerthaha@gmail.com
+
+
    Ravish Malhotra
    Email: ravish.oar@gmail.com
-
-
-
-
 
 
 

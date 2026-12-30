@@ -195,6 +195,11 @@ informative:
       - name: Laurent Lemonnier
     target: https://github.com/Laurent-Lemonnier/agent-evidence-matrix/tree/45fe4b1e2deb03d65770d3b085358c468acb7d4c/records/pria-reference
     date: 2026-11-26
+  OCDS:
+    title: "Open Contracting Data Standard 1.1.5: Updates and amendments"
+    author:
+    - org: Open Contracting Partnership
+    target: https://standard.open-contracting.org/latest/en/guidance/map/amendments/#example-2-contract-amendment
   OAR:
     title: "Open Action Record (OAR): Authority, Approval and Outcome Evidence for AI Agent Actions"
     author:
@@ -669,8 +674,19 @@ A later revision gives each case one accepted and one refused example.
   member ({{DFR}} Section 2).
 * Web crawler conduct: {{COLLECTION}} Sections 3 and 6.1.
 * Post-quantum Issuer: {{CEG}} Sections 6.1 and 10.2.
-* Privacy and erasure; contract variation (no source yet, Open Issue
-  7): {{VCP}} Section 6.3; {{CEG}} Section 4.8.
+* Privacy and erasure: {{VCP}} Section 6.3 and {{CEG}} Section 4.8.
+* Contract variation after work starts. {{OCDS}} Example 2 illustrates
+  links between the releases before and after an amendment. In this
+  example the amendment applies to a pending milestone. The example
+  policy releases a payment verdict citing the amended terms and
+  renewed approval. It withholds release when the verdict cites the
+  old terms, so the dependent clearance rule does not run. The receipt
+  for completed work keeps its original basis.
+  On reassessment, the issuer writes a new verdict record as
+  described in {{VERDICT}}, Section 6.
+  The check finds affected verdicts only within a declared inventory.
+  The example remains open under the interoperability rule of
+  {{vectors}}.
 {: spacing="compact"}
 
 # Conformance Test Vectors {#vectors}
@@ -776,7 +792,8 @@ verify.py
 6. Whether SCITT adopts a relation vocabulary for Signed Statements
    (none: {{SLIDES-127-ID}}, slide 24); {{EL}} (Sections 5 and 14.2)
    defines one for evidence-store records.
-7. A source for the contract-variation use case.
+7. The sources cited in {{use-cases}} resolve the contract-variation
+   sourcing question.
 8. Whether every CBOR digest preimage should be deterministically
    encoded, not per profile ({{AEE}}, Section 5; {{DET-ENC}}); so too
    for JSON in COSE_Sign1 ({{AEE}}, Section 5.1; {{VERDICT}}, Section
@@ -869,6 +886,7 @@ recorded absence.
 * {{vectors}}: software-release results recorded separately as reproduced externally, confirmed externally and local.
 * {{vectors}}: reading counts for the {{DFR}} vectors.
 * {{vectors}}: worked leaf example, RFC 6962 side ({{DFR}}).
+* {{use-cases}}: contract-variation case on its own, sourced from {{OCDS}} Example 2 and {{VERDICT}} Section 6, separate from privacy and erasure; Open Issue 7 answered as a sourcing question (Laurent Lemonnier, Darren Wright).
 {: spacing="compact"}
 
 # Contributors
