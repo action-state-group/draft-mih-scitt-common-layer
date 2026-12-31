@@ -792,9 +792,9 @@ verify.py
 5. Whether a TS refuses statements whose protected-header references
    cite ones it has not registered; {{AEE}} (Section 7) does so for
    payload digests; the Transparency Service at sebbi.pro does so for
-   references in an "inputs" header parameter, with "Missing
-   Reference", unless each is already registered there with the same
-   iss and sub ({{VERDICT}}, Section 7, quoting its published policy);
+   references in an "inputs" header parameter, answering "Missing
+   Reference", and requires the cited statement to have the same iss
+   and sub ({{VERDICT}}, Section 7, quoting its published policy);
    in {{CEG}} (Section 6.4) the verifier waits.
 6. Whether SCITT adopts a relation vocabulary for Signed Statements
    (none: {{SLIDES-127-ID}}, slide 24); {{EL}} (Sections 5 and 14.2)
@@ -897,6 +897,8 @@ recorded absence.
 * {{vectors}}: reading counts for the {{DFR}} vectors.
 * {{vectors}}: worked leaf example, RFC 6962 side ({{DFR}}).
 * {{use-cases}}: contract-variation case on its own, sourced from {{OCDS}} Example 2 and {{VERDICT}} Section 6, separate from privacy and erasure; Open Issue 7 answered as a sourcing question (Laurent Lemonnier, Darren Wright).
+* {{open-issues}} 5: one Transparency Service that refuses at registration is named (Justin Dobson).
+* {{open-issues}} 9: the reference digest equals the data-hash or entry-digest of {{CCF}} and {{MMR}}, an input to the leaf and not the leaf (Tiago Pinto).
 {: spacing="compact"}
 
 # Contributors

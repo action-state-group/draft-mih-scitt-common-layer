@@ -92,8 +92,8 @@ Table of Contents
    Appendix A.  Topics Left to Other Documents . . . . . . . . . . .  20
    Changes since -00 . . . . . . . . . . . . . . . . . . . . . . . .  20
    Contributors  . . . . . . . . . . . . . . . . . . . . . . . . . .  21
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  21
-   Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  21
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  22
+   Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  22
 
 1.  Introduction
 
@@ -711,10 +711,10 @@ Internet-Draft             SCITT Common Layer              December 2026
    5.  Whether a TS refuses statements whose protected-header references
        cite ones it has not registered; [AEE] (Section 7) does so for
        payload digests; the Transparency Service at sebbi.pro does so
-       for references in an "inputs" header parameter, with "Missing
-       Reference", unless each is already registered there with the same
-       iss and sub ([VERDICT], Section 7, quoting its published policy);
-       in [CEG] (Section 6.4) the verifier waits.
+       for references in an "inputs" header parameter, answering
+       "Missing Reference", and requires the cited statement to have the
+       same iss and sub ([VERDICT], Section 7, quoting its published
+       policy); in [CEG] (Section 6.4) the verifier waits.
    6.  Whether SCITT adopts a relation vocabulary for Signed Statements
        (none: [SLIDES-127-ID], slide 24); [EL] (Sections 5 and 14.2)
        defines one for evidence-store records.
@@ -1146,6 +1146,11 @@ Internet-Draft             SCITT Common Layer              December 2026
       Example 2 and [VERDICT] Section 6, separate from privacy and
       erasure; Open Issue 7 answered as a sourcing question (Laurent
       Lemonnier, Darren Wright).
+   *  Section 11 5: one Transparency Service that refuses at
+      registration is named (Justin Dobson).
+   *  Section 11 9: the reference digest equals the data-hash or entry-
+      digest of [CCF] and [MMR], an input to the leaf and not the leaf
+      (Tiago Pinto).
 
 Contributors
 
@@ -1158,6 +1163,21 @@ Contributors
    *  Tiago Pinto
    *  Thomas Meister
 
+
+
+
+
+
+
+
+
+
+
+Mih, et al.               Expires 26 June 2027                 [Page 21]
+
+Internet-Draft             SCITT Common Layer              December 2026
+
+
 Acknowledgments
 
    The authors thank Dick Brooks, Henk Birkholz and Amaury Chamayou, and
@@ -1169,14 +1189,6 @@ Acknowledgments
    [STMT-ID-CASES] package and the corrected-figure case.
 
 Authors' Addresses
-
-
-
-
-Mih, et al.               Expires 26 June 2027                 [Page 21]
-
-Internet-Draft             SCITT Common Layer              December 2026
-
 
    Steven Mih
    Action State Group
@@ -1194,18 +1206,6 @@ Internet-Draft             SCITT Common Layer              December 2026
 
    Ravish Malhotra
    Email: ravish.oar@gmail.com
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
