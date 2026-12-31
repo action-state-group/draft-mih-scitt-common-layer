@@ -710,18 +710,18 @@ Internet-Draft             SCITT Common Layer              December 2026
        none ([STMT-ID], Section 2.1).
    5.  Whether a TS refuses statements whose protected-header references
        cite ones it has not registered; [AEE] (Section 7) does so for
-       payload digests; in [CEG] (Section 6.4) the verifier waits.
+       payload digests; the Transparency Service at sebbi.pro does so
+       for references in an "inputs" header parameter, with "Missing
+       Reference", unless each is already registered there with the same
+       iss and sub ([VERDICT], Section 7, quoting its published policy);
+       in [CEG] (Section 6.4) the verifier waits.
    6.  Whether SCITT adopts a relation vocabulary for Signed Statements
        (none: [SLIDES-127-ID], slide 24); [EL] (Sections 5 and 14.2)
        defines one for evidence-store records.
    7.  The sources cited in Section 9 resolve the contract-variation
        sourcing question.
-   8.  Whether every CBOR digest preimage should be deterministically
-       encoded, not per profile ([AEE], Section 5; [DET-ENC]); so too
-       for JSON in COSE_Sign1 ([AEE], Section 5.1; [VERDICT],
-       Section 3.1), where [VERDICT] sorts by UTF-16 code units over
-       ASCII-only names, equal to code-point order (Section 2.1).  Of 64
-       outer-framing variants of one validly signed statement, 1 meets
+
+
 
 
 
@@ -730,6 +730,12 @@ Mih, et al.               Expires 26 June 2027                 [Page 13]
 Internet-Draft             SCITT Common Layer              December 2026
 
 
+   8.  Whether every CBOR digest preimage should be deterministically
+       encoded, not per profile ([AEE], Section 5; [DET-ENC]); so too
+       for JSON in COSE_Sign1 ([AEE], Section 5.1; [VERDICT],
+       Section 3.1), where [VERDICT] sorts by UTF-16 code units over
+       ASCII-only names, equal to code-point order (Section 2.1).  Of 64
+       outer-framing variants of one validly signed statement, 1 meets
        the Core Deterministic Encoding Requirements ([CL-INTEROP]); the
        proposed answer to Open Issue 9 hashes the outer framing as
        registered rather than requiring it to be deterministic.
@@ -772,12 +778,6 @@ Internet-Draft             SCITT Common Layer              December 2026
    default by two verifiers).  A cti is assigned by the Issuer, not
    computed from the statement's bytes, and two statements with
    different signed content can carry the same one (Section 9,
-   supersession named by cti).  Two statements equal under one of these
-   rules can differ under another, so a check made under one rule says
-   nothing about the others.
-
-
-
 
 
 
@@ -785,6 +785,10 @@ Mih, et al.               Expires 26 June 2027                 [Page 14]
 
 Internet-Draft             SCITT Common Layer              December 2026
 
+
+   supersession named by cti).  Two statements equal under one of these
+   rules can differ under another, so a check made under one rule says
+   nothing about the others.
 
 13.  Privacy Considerations
 
@@ -828,10 +832,6 @@ Internet-Draft             SCITT Common Layer              December 2026
               capsule-06, November 2026,
               <https://datatracker.ietf.org/doc/html/draft-mih-scitt-
               agent-action-capsule-06>.
-
-
-
-
 
 
 

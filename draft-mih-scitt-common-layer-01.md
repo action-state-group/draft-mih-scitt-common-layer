@@ -791,7 +791,11 @@ verify.py
    none ({{STMT-ID}}, Section 2.1).
 5. Whether a TS refuses statements whose protected-header references
    cite ones it has not registered; {{AEE}} (Section 7) does so for
-   payload digests; in {{CEG}} (Section 6.4) the verifier waits.
+   payload digests; the Transparency Service at sebbi.pro does so for
+   references in an "inputs" header parameter, with "Missing
+   Reference", unless each is already registered there with the same
+   iss and sub ({{VERDICT}}, Section 7, quoting its published policy);
+   in {{CEG}} (Section 6.4) the verifier waits.
 6. Whether SCITT adopts a relation vocabulary for Signed Statements
    (none: {{SLIDES-127-ID}}, slide 24); {{EL}} (Sections 5 and 14.2)
    defines one for evidence-store records.
