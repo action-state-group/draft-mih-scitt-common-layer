@@ -639,8 +639,8 @@ A later revision gives each case one accepted and one refused example.
   and the ToBeSigned digest
   1d3d390f9a53198c9dd04618671f56a8409d390ede26dd9e020692b8e8accb6a
   each select s1 alone. Refused: the cti selects both s1 and s2, so it
-  does not name the statement superseded. After a Receipt is added to
-  s1, both digests still select it, while a digest over the envelope
+  does not name the statement superseded. After a placeholder Receipt
+  (label 394) is added to s1, both digests still select it, while a digest over the envelope
   bytes held selects nothing. The same shape arises for a corrected
   published figure, where the name alone selects both the original and
   the correction ({{FIGURE}}; Ziya Yetiş's case, TODO(pin): no commit
