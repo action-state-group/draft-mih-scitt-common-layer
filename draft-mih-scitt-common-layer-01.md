@@ -393,7 +393,8 @@ reference has an unambiguous target and matching rule; a digest-based
 scheme defines the hash algorithm, input bytes and encoding, which a
 profile may supply instead of each reference. Missing inputs or
 unsupported rules cannot produce a successful match (Section 4.1); its
-test cases report such a reference as indeterminate (Section 6). Under proposed A3
+test cases report a missing input needed for a match as indeterminate
+and an unimplemented scheme as unsupported (Section 6). Under proposed A3
 (Section 4.3), matching does not depend on the registering TS. A match
 is not signature validity, Issuer trust or registration
 ({{SLIDES-127-ID}}, slide 24).
