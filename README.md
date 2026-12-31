@@ -13,6 +13,7 @@ If the working group adopts the draft, this repository moves to the working grou
 | Revision | Where |
 |---|---|
 | -00 (submitted 2026-12-04) | `draft-mih-scitt-common-layer-00.md`, byte-identical to the submitted XML |
+| -01 (in review, not submitted) | `draft-mih-scitt-common-layer-01.md`, open pull request |
 | next revision | open pull requests |
 
 ## How to take part
