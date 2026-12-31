@@ -1048,7 +1048,7 @@ Internet-Draft             SCITT Common Layer              December 2026
    [STMT-ID-CASES]
               Gruszka, K., "Statement identification test package for
               Open Issues 4 and 9, folder
-              docs/scitt/statement_identification/package", 4 December
+              docs/scitt/statement_identification/package", 3 December
               2026, <https://github.com/b7n0de/proofbundle/tree/
               d6772f582730a5184d99d34c8dc6fe79bdd03a99>.
 

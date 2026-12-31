@@ -115,7 +115,7 @@ informative:
     author:
       - name: Konrad Gruszka
     target: https://github.com/b7n0de/proofbundle/tree/d6772f582730a5184d99d34c8dc6fe79bdd03a99
-    date: 2026-12-04
+    date: 2026-12-03
   OBJ-BIND:
     title: "SCITT Statement Relationship and Protected Object Binding"
     author:
