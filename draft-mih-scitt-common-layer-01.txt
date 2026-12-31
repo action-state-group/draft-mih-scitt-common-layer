@@ -517,12 +517,13 @@ Internet-Draft             SCITT Common Layer              December 2026
       2acaf7a071b9fcd868dbb2d268586196b9fc58b11bf7fa689a808711fa2ead7e;
       both lists parse, the bytes differ.  Indeterminate: the protected-
       header "inputs" reference of version 1, registered as entry
-      a09b20d38d229a688871e9069485c430fa9c96e8e674b78749dc00cbebe41a7e,
-      carries a 32-byte digest but names no identifier rule, and more
-      than one rule gives such a value (Section 5; [STMT-ID],
-      Section 4.1; [VERDICT], Section 7).  A result of a check on
-      records is not a RATS Attestation Result, which a Verifier
-      produces about an Attester ([RFC9334], Sections 4.2 and 8.4).
+      a09b20d38d229a688871e9069485c430fa9c96e8e674b78749dc00cbebe41a7e
+      on the sebbi.pro Transparency Service, carries a 32-byte digest
+      but names no identifier rule, and more than one rule gives such a
+      value (Section 5; [STMT-ID], Section 4.1; [VERDICT], Section 7).
+      A result of a check on records is not a RATS Attestation Result,
+      which a Verifier produces about an Attester ([RFC9334], Sections
+      4.2 and 8.4).
    *  Reliance on a published fact, late correction: [FIGURE] Section 7.
    *  Supersession named by cti ([CL-INTEROP], file
       vectors/open_issue_9_cti_collision/cti_collision_triad.json,
@@ -553,7 +554,6 @@ Internet-Draft             SCITT Common Layer              December 2026
       sorted byte-wise, duplicates retained.  A successor names its
       predecessor by that root (chain link).  Accepted: release
       OpenClassrooms-2026-09-27-A747A5 commits to
-      89d2e6a6281915095123c18cb7163a2f14a70d0b3333ae864c070ad009639a11,
 
 
 
@@ -562,6 +562,7 @@ Mih, et al.               Expires 26 June 2027                 [Page 10]
 Internet-Draft             SCITT Common Layer              December 2026
 
 
+      89d2e6a6281915095123c18cb7163a2f14a70d0b3333ae864c070ad009639a11,
       its predecessor link equals the root of 74FFA2,
       63003a1b3de25b66427d64cd856c60aa05a1c74c810816f21efa6f2b9019e59a,
       and entry seal
@@ -609,7 +610,6 @@ Internet-Draft             SCITT Common Layer              December 2026
    *  [OAR] Section 10: commit dd1dc0393385048c26b2b47ac543859a1ba6cdd2,
       folders vectors/ and vectors/compat/ (24 cases).
    *  [STMT-ID] Section 6 and Appendix A: bytes in the document itself.
-
 
 
 

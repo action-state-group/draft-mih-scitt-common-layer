@@ -619,8 +619,8 @@ A later revision gives each case one accepted and one refused example.
   2acaf7a071b9fcd868dbb2d268586196b9fc58b11bf7fa689a808711fa2ead7e;
   both lists parse, the bytes differ. Indeterminate: the
   protected-header "inputs" reference of version 1, registered as
-  entry a09b20d38d229a688871e9069485c430fa9c96e8e674b78749dc00cbebe41a7e,
-  carries a 32-byte digest but names no identifier rule, and more than
+  entry a09b20d38d229a688871e9069485c430fa9c96e8e674b78749dc00cbebe41a7e
+  on the sebbi.pro Transparency Service, carries a 32-byte digest but names no identifier rule, and more than
   one rule gives such a value ({{identification}}; {{STMT-ID}},
   Section 4.1; {{VERDICT}}, Section 7). A result of a check on records
   is not a RATS Attestation Result, which a Verifier produces about an
