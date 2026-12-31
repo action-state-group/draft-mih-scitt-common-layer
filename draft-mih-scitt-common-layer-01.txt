@@ -644,9 +644,10 @@ Internet-Draft             SCITT Common Layer              December 2026
    both reference comparisons and the issuer signature also fail, as
    expected.  Confirmed externally: the issuer signature verifies under
    the pinned issuer key and fails when its last bit is flipped; the
-   reviewer took that key as supplied, so whether it held authority at
-   the time is a separate question.  Locating the target from a
-   reference alone has not been tested.
+   reviewer took that key, and the keys of both services, as supplied in
+   the packet he was sent, so whether each held authority at the time is
+   a separate question.  Locating the target from a reference alone has
+   not been tested.
 
    For the publisher-register case of Section 9: of the [DFR] Merkle
    vectors, the eight self-contained ones have been read by three
@@ -665,7 +666,6 @@ Internet-Draft             SCITT Common Layer              December 2026
    Issues 4 and 9: its three statements and two references were read
    independently by Shady Ismail (a Python and a Rust verifier), Tiago
    Pinto and Ziya Yetiş.
-
 
 
 

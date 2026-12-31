@@ -732,8 +732,9 @@ on the signature-byte variant and on the payload-byte variant; on the
 last, both reference comparisons and the issuer signature also fail,
 as expected. Confirmed externally: the issuer
 signature verifies under the pinned issuer key and fails when its last
-bit is flipped; the reviewer took that key as supplied, so whether it
-held authority at the time is a separate question.
+bit is flipped; the reviewer took that key, and the keys of both
+services, as supplied in the packet he was sent, so whether each held
+authority at the time is a separate question.
 Locating the target from a reference alone has not been tested.
 
 For the publisher-register case of {{use-cases}}: of the {{DFR}}
