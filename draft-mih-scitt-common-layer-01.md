@@ -828,8 +828,11 @@ verify.py
    ({{CL-INTEROP}}). {{CCF}} (Section 2.2, data-hash)
    and {{MMR}} (Section 4.1, entry-digest) hash the statement as
    registered with an empty unprotected header map for the entry, so,
-   with that map encoded as 0xa0, a reference and a Receipt name the
-   same bytes. The Issuer signature is checked as a separate step.
+   with that map encoded as 0xa0, the digest in a reference equals the
+   data-hash or the entry-digest at a service that follows one of those
+   profiles with the same hash algorithm. That digest is an input to
+   the Merkle leaf, not the leaf, and a service that enters another
+   value ({{use-cases}}) gives no such equality. The Issuer signature is checked as a separate step.
 {: spacing="compact"}
 
 # Security Considerations
